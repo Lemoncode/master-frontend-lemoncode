@@ -23,7 +23,7 @@ npm install
 First let's remove how we calculated the fixed bar width (now height will be fixed):
 
 ```diff
-- const maxNumberSeats = resultCollectionSpainJul23.reduce(
+- const maxNumberSeats = resultsSpainNov26.reduce(
 -   (max, item) => (item.seats > max ? item.seats : max),
 -   0
 - );
@@ -33,19 +33,19 @@ First let's remove how we calculated the fixed bar width (now height will be fix
 -   .domain([0, maxNumberSeats])
 -   .range([0, chartDimensions.height]);
 -
-- const politicalPartiesCount = resultCollectionSpainJul23.length;
+- const politicalPartiesCount = resultsSpainNov26.length;
 - const barPadding = 5; // We could calculate this value as well
 - const barWidth =
 -   (chartDimensions.width - barPadding * politicalPartiesCount) /
 -   politicalPartiesCount;
 
 const partiesColorScale = d3
-  .scaleOrdinal(resultCollectionSpainJul23.map(party => party.color))
-  .domain(resultCollectionSpainJul23.map(party => party.party));
+  .scaleOrdinal(resultsSpainNov26.map(party => party.color))
+  .domain(resultsSpainNov26.map(party => party.party));
 
 + const barHeight = 200; // We could calculate this based on svg height
 +
-+ const totalNumberSeats = resultCollectionSpainJul23.reduce(
++ const totalNumberSeats = resultsSpainNov26.reduce(
 +   (sum, item) => sum + item.seats,
 +   0
 + );
@@ -63,7 +63,7 @@ const partiesColorScale = d3
 
 chartGroup
   .selectAll("rect")
-  .data(resultCollectionSpainJul23)
+  .data(resultsSpainNov26)
   .enter()
   .append("rect")
 - .attr("width", barWidth)

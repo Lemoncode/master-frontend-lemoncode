@@ -1,6 +1,6 @@
 import * as d3 from "d3";
 import { legendColor } from "d3-svg-legend";
-import { resultCollectionSpainJul23, ResultEntry } from "./data";
+import { resultsSpainNov26, ResultEntry } from "./data";
 
 const svgDimensions = { width: 500, height: 500 };
 const margin = { left: 5, right: 5, top: 10, bottom: 10 };
@@ -11,8 +11,8 @@ const chartDimensions = {
 };
 
 const partiesColorScale = d3
-  .scaleOrdinal(resultCollectionSpainJul23.map(party => party.color))
-  .domain(resultCollectionSpainJul23.map(party => party.party));
+  .scaleOrdinal(resultsSpainNov26.map(party => party.color))
+  .domain(resultsSpainNov26.map(party => party.party));
 
 const svg = d3
   .select("body")
@@ -50,7 +50,7 @@ const div = d3
 
 const arcs = chartGroup
   .selectAll("slice")
-  .data(pieChart(resultCollectionSpainJul23))
+  .data(pieChart(resultsSpainNov26))
   .enter();
 
 arcs
@@ -60,7 +60,7 @@ arcs
     console.log(d.data.party);
     return partiesColorScale(d.data.party);
   })
-  .on("mouseover", function (mouseEvent: MouseEvent, datum) {
+  .on("mouseover", function (this: SVGPathElement, mouseEvent: MouseEvent, datum) {
     d3.select(this).attr("transform", `scale(1.1, 1.1)`);
     const partyInfo = datum.data;
 
@@ -71,7 +71,7 @@ arcs
     .style("left", `${coords.x}px`)
     .style("top", `${coords.y - 28}px`);
   })
-  .on("mouseout", function() {
+  .on("mouseout", function(this: SVGPathElement) {
     d3.select(this).attr("transform", ``);
     div.transition().duration(500).style("opacity", 0);
   });

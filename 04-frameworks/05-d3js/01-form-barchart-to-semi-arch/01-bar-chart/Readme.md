@@ -49,7 +49,7 @@ _./src/index.ts_:
 
 ```diff
 import * as d3 from "d3";
-+ import { resultCollectionSpainJul23 } from './data';
++ import { resultsSpainNov26 } from './data';
 ```
 
 - Let's start building our chart step by step. First, we have to select all the rectangles under the SVG we are working on (our barchart is composed of rectangles, if we have other rectangles that we don't want to get involved we can use a group to isolate them).
@@ -72,7 +72,7 @@ _./src/index.ts_:
 ```diff
 svg
   .selectAll("rect")
-+ .data(resultCollectionSpainJul23)
++ .data(resultsSpainNov26)
 ```
 
 > In d3js when we talk about **data** we are talking about an array of items, when we talk about
@@ -85,7 +85,7 @@ svg
 ```diff
 svg
   .selectAll("rect")
-  .data(resultCollectionSpainJul23)
+  .data(resultsSpainNov26)
 + .enter()
 ```
 
@@ -94,7 +94,7 @@ svg
 ```diff
 svg
   .selectAll("rect")
-  .data(resultCollectionSpainJul23)
+  .data(resultsSpainNov26)
   .enter()
 + .append("rect")
 + .attr("width", 50)
@@ -111,7 +111,7 @@ svg
 ```diff
 svg
   .selectAll("rect")
-  .data(resultCollectionSpainJul23)
+  .data(resultsSpainNov26)
   .enter()
   .append("rect")
   .attr("width", 50)
@@ -128,7 +128,7 @@ svg
 ```diff
 svg
   .selectAll("rect")
-  .data(resultCollectionSpainJul23)
+  .data(resultsSpainNov26)
   .enter()
   .append("rect")
   .attr("width", 50)
@@ -148,7 +148,7 @@ svg
 
 ```diff
 import * as d3 from "d3";
-import { resultCollectionSpainJul23 } from './data';
+import { resultsSpainNov26 } from './data';
 
 + const yScale = d3
 +   .scaleLinear()
@@ -161,7 +161,7 @@ import { resultCollectionSpainJul23 } from './data';
 ```diff
 svg
   .selectAll("rect")
-  .data(resultCollectionSpainJul23)
+  .data(resultsSpainNov26)
   .enter()
   .append("rect")
   .attr("width", 50)
@@ -184,7 +184,7 @@ svg
 +   height: svgDimensions.height - margin.bottom - margin.top
 + };
 +
-+ const maxNumberSeats = resultCollectionSpainJul23.reduce(
++ const maxNumberSeats = resultsSpainNov26.reduce(
 +   (max, item) => (item.seats > max ? item.seats : max),
 +   0
 + );
@@ -239,7 +239,7 @@ const svg = d3
 - svg
 + chartGroup
   .selectAll("rect")
-  .data(resultCollectionSpainJul23)
+  .data(resultsSpainNov26)
   .enter()
   .append("rect")
   .attr("width", 50)
@@ -255,7 +255,7 @@ const svg = d3
 
 ```diff
 import * as d3 from "d3";
-import { resultCollectionSpainJul23 } from "./data";
+import { resultsSpainNov26 } from "./data";
 
 const svgDimensions = { width: 500, height: 500 };
 const margin = { left: 0, right: 0, top: 10, bottom: 10 };
@@ -264,7 +264,7 @@ const chartDimensions = {
   height: svgDimensions.height - margin.bottom - margin.top
 };
 
-const maxNumberSeats = resultCollectionSpainJul23.reduce(
+const maxNumberSeats = resultsSpainNov26.reduce(
   (max, item) => (item.seats > max ? item.seats : max),
   0
 );
@@ -274,7 +274,7 @@ const yScale = d3
   .domain([0, maxNumberSeats])
   .range([0, chartDimensions.height]);
 
-+ const politicalPartiesCount = resultCollectionSpainJul23.length;
++ const politicalPartiesCount = resultsSpainNov26.length;
 + const barPadding = 5; // We could calculate this value as well
 + const barWidth =
 +   (chartDimensions.width - barPadding * politicalPartiesCount) /
@@ -294,7 +294,7 @@ const chartGroup = svg
 
 chartGroup
   .selectAll("rect")
-  .data(resultCollectionSpainJul23)
+  .data(resultsSpainNov26)
   .enter()
   .append("rect")
 - .attr("width", 50)
@@ -310,7 +310,7 @@ chartGroup
 - In this case we will create a discrete color palette based on the political parties:
 
 ```diff
-const politicalPartiesCount = resultCollectionSpainJul23.length;
+const politicalPartiesCount = resultsSpainNov26.length;
 const barPadding = 5; // We could calculate this value as well
 const barWidth =
   (chartDimensions.width - barPadding * politicalPartiesCount) /
@@ -318,7 +318,7 @@ const barWidth =
 
 + const partiesColorScale = d3
 +   .scaleOrdinal(d3.schemeCategory10)
-+   .domain(resultCollectionSpainJul23.map(party => party.party));
++   .domain(resultsSpainNov26.map(party => party.party));
 ```
 
 - And let's use it on every chart:
@@ -326,7 +326,7 @@ const barWidth =
 ```diff
 chartGroup
   .selectAll("rect")
-  .data(resultCollectionSpainJul23)
+  .data(resultsSpainNov26)
   .enter()
   .append("rect")
   .attr("width", barWidth)
@@ -341,8 +341,8 @@ chartGroup
 ```diff
 const partiesColorScale = d3
 - .scaleOrdinal(d3.schemeCategory10)
-+ .scaleOrdinal(resultCollectionSpainJul23.map(party => party.color))
-  .domain(resultCollectionSpainJul23.map(party => party.party));
++ .scaleOrdinal(resultsSpainNov26.map(party => party.color))
+  .domain(resultsSpainNov26.map(party => party.party));
 ```
 
 - We feel proud about this chart, we could now add a legend, x/y axis... but we will stop by now:
@@ -385,7 +385,7 @@ const generateBarChart = (
 ) => {
   const selection = chartGroup
     .selectAll("rect")
-    .data(resultCollectionSpainJul23)
+    .data(resultsSpainNov26)
     .enter();
   drawSingleBar(selection);
 };
@@ -396,7 +396,7 @@ _./src/index.ts_
 
 ```typescript
 import * as d3 from "d3";
-import { resultCollectionSpainJul23, ResultEntry } from "./data";
+import { resultsSpainNov26, ResultEntry } from "./data";
 
 const svgDimensions = { width: 500, height: 500 };
 const margin = { left: 5, right: 5, top: 10, bottom: 10 };
@@ -404,11 +404,11 @@ const chartDimensions = {
   width: svgDimensions.width - margin.left - margin.right,
   height: svgDimensions.height - margin.bottom - margin.top,
 };
-const maxNumberSeats = resultCollectionSpainJul23.reduce(
+const maxNumberSeats = resultsSpainNov26.reduce(
   (max, item) => (item.seats > max ? item.seats : max),
   0
 );
-const politicalPartiesCount = resultCollectionSpainJul23.length;
+const politicalPartiesCount = resultsSpainNov26.length;
 
 const barPadding = 5; // We could calculate this value as well
 const barWidth =
@@ -416,8 +416,8 @@ const barWidth =
   politicalPartiesCount;
 
 const partiesColorScale = d3
-  .scaleOrdinal(resultCollectionSpainJul23.map(party => party.color))
-  .domain(resultCollectionSpainJul23.map(party => party.party));
+  .scaleOrdinal(resultsSpainNov26.map(party => party.color))
+  .domain(resultsSpainNov26.map(party => party.party));
 
 const createBlankSvg = () =>
   d3
@@ -457,7 +457,7 @@ const generateBarChart = (
 ) => {
   const selection = chartGroup
     .selectAll("rect")
-    .data(resultCollectionSpainJul23)
+    .data(resultsSpainNov26)
     .enter();
   drawSingleBar(selection);
 };

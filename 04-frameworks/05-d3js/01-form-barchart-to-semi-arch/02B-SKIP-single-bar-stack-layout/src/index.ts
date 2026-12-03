@@ -1,5 +1,5 @@
 import * as d3 from "d3";
-import { resultCollectionSpainJul23 } from "./data";
+import { resultsSpainNov26 } from "./data";
 
 const svgDimensions = { width: 500, height: 500 };
 const margin = { left: 5, right: 5, top: 10, bottom: 10 };
@@ -9,12 +9,12 @@ const chartDimensions = {
 };
 
 const partiesColorScale = d3
-  .scaleOrdinal(resultCollectionSpainJul23.map(party => party.color))
-  .domain(resultCollectionSpainJul23.map(party => party.party));
+  .scaleOrdinal(resultsSpainNov26.map(party => party.color))
+  .domain(resultsSpainNov26.map(party => party.party));
 
 const barHeight = 200; // We could calculate this based on svg height
 
-const totalNumberSeats = resultCollectionSpainJul23.reduce(
+const totalNumberSeats = resultsSpainNov26.reduce(
   (sum, item) => sum + item.seats,
   0
 );
@@ -24,7 +24,7 @@ const xScale = d3
   .domain([0, totalNumberSeats])
   .range([0, chartDimensions.width]);
 
-const politicalPartiesKeys: string[] = resultCollectionSpainJul23.map(
+const politicalPartiesKeys: string[] = resultsSpainNov26.map(
   (item) => item.party
 );
 
@@ -39,7 +39,7 @@ const politicalPartiesKeys: string[] = resultCollectionSpainJul23.map(
 // This will represent a serie for a single entry (in this
 // case we are handling a single bar, an example of multiple
 // bar would be showing result elections of several years)
-const singleElectionResult = resultCollectionSpainJul23.reduce(
+const singleElectionResult = resultsSpainNov26.reduce(
   (total, item) => ({
     ...total,
     [item.party]: item.seats,

@@ -1,7 +1,7 @@
 import * as d3 from "d3";
 import {
-  resultCollectionSpainJul23,
-  resultCollectionSpainNov19,
+  resultsSpainNov26,
+  resultsSpainJul23,
   ResultEntry,
 } from "./data";
 
@@ -14,9 +14,9 @@ const chartDimensions = {
 };
 
 const partiesColorScale = d3
-  .scaleOrdinal(resultCollectionSpainJul23.map(party => party.color)
+  .scaleOrdinal(resultsSpainNov26.map(party => party.color)
     .concat(['#6B2E68', '#FA5000', '0FDDC4', '#FFF200', 'E51C13', '#00C6A4', '#037252']))
-  .domain(resultCollectionSpainJul23.map(party => party.party)
+  .domain(resultsSpainNov26.map(party => party.party)
     .concat(['UP', 'Cs', 'Más pais', 'CUP', 'NA+', 'PRC', 'Teruel Existe']));
 
 const svg = d3
@@ -88,12 +88,12 @@ const updateChart = (data: ResultEntry[]) => {
   generateChart(data);
 };
 
-window.onload = () => updateChart(resultCollectionSpainJul23);
+window.onload = () => updateChart(resultsSpainNov26);
+
+document
+  .getElementById("november2026")
+  ?.addEventListener("click", () => updateChart(resultsSpainNov26));
 
 document
   .getElementById("july2023")
-  .addEventListener("click", () => updateChart(resultCollectionSpainJul23));
-
-document
-  .getElementById("november2019")
-  .addEventListener("click", () => updateChart(resultCollectionSpainNov19));
+  ?.addEventListener("click", () => updateChart(resultsSpainJul23));

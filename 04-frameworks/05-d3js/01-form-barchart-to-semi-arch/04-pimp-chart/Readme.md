@@ -35,7 +35,7 @@ _./src/index.ts_:
 ```diff
 import * as d3 from "d3";
 + import { legendColor } from 'd3-svg-legend';
-import { resultCollectionSpainJul23, ResultEntry } from "./data";
+import { resultsSpainNov26, ResultEntry } from "./data";
 ```
 
 - Now let's create and ordinal scale color,map it to a legend object and add it in a group below the semi arch chart (APPEND THIS CONTENT, EOF).
@@ -71,10 +71,10 @@ arcs
   .attr("fill", (d) => {
     return partiesColorScale(d.data.party);
   })
-+ .on("mouseover", function (mouseEvent: MouseEvent, datum) {
++ .on("mouseover", function (this: SVGPathElement, mouseEvent: MouseEvent, datum) {
 +   d3.select(this).attr("transform", `scale(1.1, 1.1)`);
 + })
-+ .on("mouseout", function() {
++ .on("mouseout", function(this: SVGPathElement) {
 +   d3.select(this).attr("transform", ``);
 + });
 ```

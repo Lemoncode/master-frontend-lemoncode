@@ -26,8 +26,8 @@ _./src/index.html_:
 ```diff
   <body>
 +   <div>
++     <button id="november2026">Results November 2026</button>
 +     <button id="july2023">Results July 2023</button>
-+     <button id="november2019">Results November 2019</button>
 +   </div>
     <script src="./index.ts"></script>
   </body>
@@ -38,8 +38,8 @@ _./src/index.html_:
 ```diff
 import * as d3 from "d3";
 import {
-  resultCollectionSpainJul23
-+ resultCollectionSpainNov19,
+  resultsSpainNov26,
++ resultsSpainJul23,
   ResultEntry
 } from "./data";
 
@@ -47,14 +47,14 @@ import {
 + const svgDimensions = { width: 500, height: 575 };
 ```
 
-- In November 2019's election there are several political parties that are not in July 2023's election, we need to include all parties:
+- In July 2023's election there is one political party that is not in November 2026's election, we need to include it in the color scale:
 
 ```diff
 const partiesColorScale = d3
-  .scaleOrdinal(resultCollectionSpainJul23.map(party => party.color)
-+   .concat(['#6B2E68', '#FA5000', '0FDDC4', '#FFF200', 'E51C13', '#00C6A4', '#037252']))
-  .domain(resultCollectionSpainJul23.map(party => party.party)
-+   .concat(['UP', 'Cs', 'Más pais', 'CUP', 'NA+', 'PRC', 'Teruel Existe']));
+  .scaleOrdinal(resultsSpainNov26.map(party => party.color)
++ .concat(['#E61455']))
+  .domain(resultsSpainNov26.map(party => party.party)
++ .concat(['Sumar']));
 ```
 
 - Now we need to wrap arcs generation inside a funcion. We will make use of this function later.
@@ -63,7 +63,7 @@ const partiesColorScale = d3
 + const generateChart = (data: ResultEntry[]) => {
   const arcs = chartGroup
     .selectAll("slice")
--   .data(pieChart(resultCollectionSpainJul23))
+-   .data(pieChart(resultsSpainNov26))
 +   .data(pieChart(<any>data))
     .enter();
 
@@ -74,7 +74,7 @@ const partiesColorScale = d3
       console.log(d.data.party);
       return partiesColorScale(d.data.party);
     })
-    .on("mouseover", function (mouseEvent: MouseEvent, datum) {
+    .on("mouseover", function (this: SVGPathElement, mouseEvent: MouseEvent, datum) {
       d3.select(this).attr("transform", `scale(1.1, 1.1)`);
       const partyInfo = datum.data;
 
@@ -85,7 +85,7 @@ const partiesColorScale = d3
       .style("left", `${coords.x}px`)
       .style("top", `${coords.y - 28}px`);
     })
-    .on("mouseout", function() {
+    .on("mouseout", function(this: SVGPathElement) {
       d3.select(this).attr("transform", ``);
       div.transition().duration(500).style("opacity", 0);
     });
@@ -107,15 +107,15 @@ const updateChart = (data: ResultEntry[]) => {
 - And now call them on each button with the corresponding data:
 
 ```typescript
-window.onload = () => updateChart(resultCollectionSpainJul23);
+window.onload = () => updateChart(resultsSpainNov26);
+
+document
+  .getElementById("november2026")
+  ?.addEventListener("click", () => updateChart(resultsSpainNov26));
 
 document
   .getElementById("july2023")
-  .addEventListener("click", () => updateChart(resultCollectionSpainJul23));
-
-document
-  .getElementById("november2019")
-  .addEventListener("click", () => updateChart(resultCollectionSpainNov19));
+  ?.addEventListener("click", () => updateChart(resultsSpainJul23));
 ```
 
 - Let's give a try...

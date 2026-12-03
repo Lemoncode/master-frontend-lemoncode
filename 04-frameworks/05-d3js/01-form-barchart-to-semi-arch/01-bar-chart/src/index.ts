@@ -1,5 +1,5 @@
 import * as d3 from "d3";
-import { resultCollectionSpainJul23 } from "./data";
+import { resultsSpainNov26 } from "./data";
 
 const svgDimensions = { width: 500, height: 500 };
 const margin = { left: 5, right: 5, top: 10, bottom: 10 };
@@ -8,7 +8,7 @@ const chartDimensions = {
   height: svgDimensions.height - margin.bottom - margin.top,
 };
 
-const maxNumberSeats = resultCollectionSpainJul23.reduce(
+const maxNumberSeats = resultsSpainNov26.reduce(
   (max, item) => (item.seats > max ? item.seats : max),
   0
 );
@@ -18,15 +18,15 @@ const yScale = d3
   .domain([0, maxNumberSeats])
   .range([0, chartDimensions.height]);
 
-const politicalPartiesCount = resultCollectionSpainJul23.length;
+const politicalPartiesCount = resultsSpainNov26.length;
 const barPadding = 5; // We could calculate this value as well
 const barWidth =
   (chartDimensions.width - barPadding * politicalPartiesCount) /
   politicalPartiesCount;
 
 const partiesColorScale = d3
-  .scaleOrdinal(resultCollectionSpainJul23.map(party => party.color))
-  .domain(resultCollectionSpainJul23.map(party => party.party));
+  .scaleOrdinal(resultsSpainNov26.map(party => party.color))
+  .domain(resultsSpainNov26.map(party => party.party));
 
 const svg = d3
   .select("body")
@@ -42,7 +42,7 @@ const chartGroup = svg
 
 chartGroup
   .selectAll("rect")
-  .data(resultCollectionSpainJul23)
+  .data(resultsSpainNov26)
   .enter()
   .append("rect")
   .attr("width", barWidth)

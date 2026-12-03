@@ -1,5 +1,5 @@
 import * as d3 from "d3";
-import { resultCollectionSpainJul23 } from "./data";
+import { resultsSpainNov26 } from "./data";
 
 const svgDimensions = { width: 500, height: 500 };
 const margin = { left: 5, right: 5, top: 10, bottom: 10 };
@@ -9,8 +9,8 @@ const chartDimensions = {
 };
 
 const partiesColorScale = d3
-  .scaleOrdinal(resultCollectionSpainJul23.map(party => party.color))
-  .domain(resultCollectionSpainJul23.map(party => party.party));
+  .scaleOrdinal(resultsSpainNov26.map(party => party.color))
+  .domain(resultsSpainNov26.map(party => party.party));
 
 const barHeight = 200; // We could calculate this based on svg height
 
@@ -20,7 +20,7 @@ const svg = d3
   .attr("width", svgDimensions.width)
   .attr("height", svgDimensions.height);
 
-const totalNumberSeats = resultCollectionSpainJul23.reduce(
+const totalNumberSeats = resultsSpainNov26.reduce(
   (sum, item) => sum + item.seats,
   0
 );
@@ -40,7 +40,7 @@ let currentXPosition = 0;
 
 chartGroup
   .selectAll("rect")
-  .data(resultCollectionSpainJul23)
+  .data(resultsSpainNov26)
   .enter()
   .append("rect")
   .attr("width", (d) => xScale(d.seats))

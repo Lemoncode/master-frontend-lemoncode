@@ -33,7 +33,7 @@ const xScale = d3
   .range([0, chartDimensions.width]);
 
 // diff
-const politicalPartiesKeys: string[] = resultCollectionSpainJul23.map(
+const politicalPartiesKeys: string[] = resultsSpainNov26.map(
   (item) => item.party
 );
 // diff
@@ -53,7 +53,7 @@ const politicalPartiesKeys: string[] = resultCollectionSpainJul23.map(
 // This will represent a serie for a single entry (in this
 // case we are handling a single bar, an example of multiple
 // bar would be showing result elections of several years)
-const singleElectionResult = resultCollectionSpainJul23.reduce(
+const singleElectionResult = resultsSpainNov26.reduce(
   (total, item) => ({
     ...total,
     [item.party]: item.seats,
@@ -99,7 +99,7 @@ const series = stack(data);
 
 chartGroup
   .selectAll("rect")
-- .data(resultCollectionSpainJul23)
+- .data(resultsSpainNov26)
 + .data(series)
   .enter()
   .append("rect")

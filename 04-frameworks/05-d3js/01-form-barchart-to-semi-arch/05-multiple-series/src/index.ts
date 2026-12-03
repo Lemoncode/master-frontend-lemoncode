@@ -1,8 +1,8 @@
 import * as d3 from "d3";
 import { legendColor } from "d3-svg-legend";
 import {
-  resultCollectionSpainJul23,
-  resultCollectionSpainNov19,
+  resultsSpainNov26,
+  resultsSpainJul23,
   ResultEntry,
 } from "./data";
 
@@ -15,10 +15,10 @@ const chartDimensions = {
 };
 
 const partiesColorScale = d3
-  .scaleOrdinal(resultCollectionSpainJul23.map(party => party.color)
-    .concat(['#6B2E68', '#FA5000', '0FDDC4', '#FFF200', 'E51C13', '#00C6A4', '#037252']))
-  .domain(resultCollectionSpainJul23.map(party => party.party)
-    .concat(['UP', 'Cs', 'Más pais', 'CUP', 'NA+', 'PRC', 'Teruel Existe']));
+  .scaleOrdinal(resultsSpainNov26.map(party => party.color)
+    .concat(['#E61455']))
+  .domain(resultsSpainNov26.map(party => party.party)
+    .concat(['Sumar']));
 
 const svg = d3
   .select("body")
@@ -68,7 +68,7 @@ const generateChart = (data: ResultEntry[]) => {
       console.log(d.data.party);
       return partiesColorScale(d.data.party);
     })
-    .on("mouseover", function (mouseEvent: MouseEvent, datum) {
+    .on("mouseover", function (this: SVGPathElement, mouseEvent: MouseEvent, datum) {
       d3.select(this).attr("transform", `scale(1.1, 1.1)`);
       const partyInfo = datum.data;
 
@@ -79,7 +79,7 @@ const generateChart = (data: ResultEntry[]) => {
       .style("left", `${coords.x}px`)
       .style("top", `${coords.y - 28}px`);
     })
-    .on("mouseout", function() {
+    .on("mouseout", function(this: SVGPathElement) {
       d3.select(this).attr("transform", ``);
       div.transition().duration(500).style("opacity", 0);
     });
@@ -103,12 +103,12 @@ const updateChart = (data: ResultEntry[]) => {
   generateChart(data);
 };
 
-window.onload = () => updateChart(resultCollectionSpainJul23);
+window.onload = () => updateChart(resultsSpainNov26);
+
+document
+  .getElementById("november2026")
+  ?.addEventListener("click", () => updateChart(resultsSpainNov26));
 
 document
   .getElementById("july2023")
-  .addEventListener("click", () => updateChart(resultCollectionSpainJul23));
-
-document
-  .getElementById("november2019")
-  .addEventListener("click", () => updateChart(resultCollectionSpainNov19));
+  ?.addEventListener("click", () => updateChart(resultsSpainJul23));

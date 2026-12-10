@@ -9,8 +9,6 @@ interface Props {
 
 const { postEntry } = Astro.props;
 
-const likeCount = 6;
-
 const postContent = {
   backButton: 'Go back',
   published: 'Published',
@@ -19,5 +17,5 @@ const postContent = {
 
 <section class="flex shrink-1 grow flex-col gap-12 px-6 py-4">
   <Header gobackText={postContent.backButton} publishedText={postContent.published} date={postEntry.date} />
-  <Body entry={postEntry} likeCount={likeCount} />
+  <Body entry={postEntry} />
 </section>

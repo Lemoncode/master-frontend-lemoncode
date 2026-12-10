@@ -29,7 +29,6 @@ export default defineConfig({
         context: 'server',
         access: 'secret',
         optional: false,
-        default: 'INFORM_VALID_TOKEN',
       }),
     },
   },

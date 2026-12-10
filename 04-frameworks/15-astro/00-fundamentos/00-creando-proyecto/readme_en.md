@@ -37,12 +37,15 @@ Open `http://localhost:4321`.
 
 ```
 blank-project/
-  ├── public/             # Static assets (copied to dist/)
+  ├── .vscode/            # Recommended extensions + debug config
+  ├── public/             # Static assets (copied to dist/): favicon.svg, favicon.ico
   ├── src/
   │   └── pages/          # Routes
   │       └── index.astro
+  ├── AGENTS.md           # Hints for AI coding agents (new in the Astro 7 template)
   ├── astro.config.mjs
   ├── package.json
+  ├── pnpm-workspace.yaml
   ├── tsconfig.json
   └── README.md
 ```

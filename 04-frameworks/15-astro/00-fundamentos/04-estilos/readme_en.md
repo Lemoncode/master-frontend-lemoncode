@@ -2,7 +2,9 @@
 
 > Node.js 24.15 LTS + pnpm required. See [SETUP-PNPM.md](../../SETUP-PNPM.md).
 
-Astro supports global CSS, component-scoped CSS, and Tailwind via a plugin.
+Start from the previous demo **03-componentes**.
+
+Astro supports global CSS, component-scoped CSS, and Tailwind (`pnpm astro add tailwind` sets it up for you).
 
 ## 1. Global stylesheet
 
@@ -63,7 +65,7 @@ button:hover { background-color: #0056b3; }
 ---
 + import "../styles.css";
 import DogPics from "../components/DogPics.astro";
-const title = "Hello World !";
+const title = "Hello world!!";
 const imageError =
   "https://www.publicdomainpictures.net/pictures/190000/nahled/sad-dog-1468499671wYW.jpg";
 const res = await fetch("https://dog.ceo/api/breeds/image/random/5");
@@ -76,7 +78,7 @@ const dogImageUrls = response?.message ?? [imageError];
 
 `./src/components/DogPics.astro` — append:
 
-```css
+```astro
 <style>
   section {
     display: grid;
@@ -90,7 +92,9 @@ const dogImageUrls = response?.message ?? [imageError];
     border-radius: 1rem;
     overflow: hidden;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
   }
 
   .card:hover {
@@ -121,24 +125,23 @@ const { urls } = Astro.props;
 
 - <div>
 + <section aria-label="Dog gallery">
-  {urls.map((dogImageUrl: string) =>
-+  <div class="card">
-      <img
-          src={dogImageUrl}
-          alt="Random Dog"
--          style="max-width:200px;height:auto;"
-        />
-+  </div>
-  )}
-+ </section>
+  {
+    urls.map((url: string) => (
+-      <img src={url} alt="Random Dog" style="max-width:200px;height:auto;" />
++      <div class="card">
++        <img src={url} alt="Random Dog" />
++      </div>
+    ))
+  }
 - </div>
++ </section>
 ```
 
 ```bash
 pnpm dev
 ```
 
-Open DevTools — these styles only affect this component.
+Open DevTools — these styles only affect this component: Astro adds a `data-astro-cid-…` attribute to its elements and scopes the selectors to it, so the `img` rule does not touch the cat image.
 
 ---
 

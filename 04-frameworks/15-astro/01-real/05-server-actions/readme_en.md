@@ -80,20 +80,27 @@ export const addLike = async (slug: string): Promise<number> => {
 import { defineAction } from 'astro:actions';
 import { addLike, getLikes } from './repository';
 import type { LikesResponse } from './model';
+import { z } from 'astro/zod';
 
 export const server = {
-  addLike: defineAction<LikesResponse>({
-    async handler(slug: string) {
+  addLike: defineAction({
+    input: z.string(),
+    async handler(slug): Promise<LikesResponse> {
       return { likes: await addLike(slug) };
     },
   }),
-  getLikes: defineAction<LikesResponse>({
-    async handler(slug: string) {
+  getLikes: defineAction({
+    input: z.string(),
+    async handler(slug): Promise<LikesResponse> {
       return { likes: await getLikes(slug) };
     },
   }),
 };
 ```
+
+> `input: z.string()` validates what the client sends: anything that is not a string gets a validation error and the handler never runs. It also lets TypeScript infer `slug: string` on both sides. Without `input`, the handler receives `any`.
+>
+> If the editor flags `astro:actions`, (re)start `pnpm dev` or run `pnpm astro sync` to generate the types.
 
 ## 5. Update the React button to hit the actions
 
@@ -119,7 +126,7 @@ import { useState, useEffect } from 'react';
 -      setLikes(parseInt(storedLikes, 10));
 -    }
 +    actions.getLikes(slug).then((response: GetLikesResponse) => {
-+      setLikes(response?.data?.likes || 0);
++      setLikes(response?.data?.likes ?? 0);
 +    });
 - }, []);
 + }, [slug]);
@@ -223,7 +230,7 @@ import Layout from '#layouts/layout.astro';
 ## What's new in Astro 7
 
 - **`@astrojs/node` v11**: compatible with Astro 7, same `standalone` / `middleware` modes.
-- **Zod via `astro/zod`**: no need to install Zod separately.
+- **Zod via `astro/zod`**: bundled with Astro, no separate install — we already use it for the actions' `input`.
 - **Route caching (`cache`) and `logger` are stable**: useful once pages are rendered on demand like here.
 - **Queued rendering by default**: on-demand pages render more efficiently, no config needed.
 

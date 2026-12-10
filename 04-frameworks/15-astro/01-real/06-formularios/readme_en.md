@@ -60,18 +60,19 @@ export default defineConfig({
 ```diff
 +import { Resend } from 'resend';
 +import { RESEND_API_KEY, FROM_EMAIL, TO_EMAIL } from 'astro:env/server';
-+import { z } from "astro/zod";
 
 +const resend = new Resend(RESEND_API_KEY);
 
 export const server = {
-  addLike: defineAction<LikesResponse>({
-    async handler(slug) {
+  addLike: defineAction({
+    input: z.string(),
+    async handler(slug): Promise<LikesResponse> {
       return { likes: await addLike(slug) };
     },
   }),
-  getLikes: defineAction<LikesResponse>({
-    async handler(slug) {
+  getLikes: defineAction({
+    input: z.string(),
+    async handler(slug): Promise<LikesResponse> {
       return { likes: await getLikes(slug) };
     },
   }),

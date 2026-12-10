@@ -12,7 +12,7 @@ export const LikeButton: React.FC<Props> = ({ slug }) => {
 
   useEffect(() => {
     actions.getLikes(slug).then((response: GetLikesResponse) => {
-      setLikes(response?.data?.likes || 0);
+      setLikes(response?.data?.likes ?? 0);
     });
   }, [slug]);
 

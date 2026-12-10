@@ -15,7 +15,7 @@ pnpm add @content-island/api-client
 `.env`
 
 ```
-CONTENT_ISLAND_SECRET_TOKEN=98bfcafff2e649ed1fccec36abde3379
+CONTENT_ISLAND_SECRET_TOKEN=<tu-token-de-content-island>
 ```
 
 `./astro.config.mjs`

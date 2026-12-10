@@ -80,7 +80,8 @@ Sample posts available at: https://github.com/content-island/demos-academia-midu
 	<div>
 		<img id="cat-image" style="max-width: 400px; height: auto;"/>
 	</div>
-	<a href="/about">Go to about page</a>
+-	<a href="/about">Go to about page</a>
++	<a href="/about">Go to about page</a>{" "}
 + <a href="/blog">Go to blog page</a>
 ```
 

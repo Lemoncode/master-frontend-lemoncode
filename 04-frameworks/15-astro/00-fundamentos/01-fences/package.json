@@ -12,10 +12,10 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^6.3.6"
+    "astro": "^7.4.14"
   },
   "devDependencies": {
-    "prettier": "^3.8.3",
-    "prettier-plugin-astro": "^0.14.1"
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2"
   }
 }

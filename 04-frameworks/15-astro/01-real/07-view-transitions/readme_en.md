@@ -65,35 +65,32 @@ class="group-hover:text-primary-700 text-tbase-500/90 text-xl font-bold transiti
 + <script>
 +  const handleThemeToggle = () => {
 +    const html = document.documentElement;
-+    html.classList.toggle("dark");
-+    localStorage.setItem(
-+      "theme",
-+      html.classList.contains("dark") ? "dark" : "light"
-+    );
++    html.classList.toggle('dark');
++    localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
 +  };
 +
 +  const initThemeToggle = () => {
-+    const button = document.getElementById("theme-toggle");
++    const button = document.getElementById('theme-toggle');
 +    const html = document.documentElement;
-+    const storedTheme = localStorage.getItem("theme");
++    const storedTheme = localStorage.getItem('theme');
 +
 +    if (storedTheme) {
-+      html.classList.toggle("dark", storedTheme === "dark");
++      html.classList.toggle('dark', storedTheme === 'dark');
 +    }
-+    if (
-+      !storedTheme &&
-+      window.matchMedia("(prefers-color-scheme: dark)").matches
-+    ) {
-+      html.classList.add("dark");
++    if (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches) {
++      html.classList.add('dark');
 +    }
 +
-+    button?.removeEventListener("click", handleThemeToggle);
-+    button?.addEventListener("click", handleThemeToggle);
++    // After a navigation the header is a new element, so the listener is added to the new button
++    button?.addEventListener('click', handleThemeToggle);
 +  };
 +
++  // First load
 +  initThemeToggle();
 +
-+  document.addEventListener("astro:after-swap", initThemeToggle);
++  // After every ClientRouter navigation: the new page replaces the <html> attributes
++  // (losing the `dark` class) and the header, so apply the theme and bind the button again
++  document.addEventListener('astro:after-swap', initThemeToggle);
 + </script>
 ```
 
@@ -166,8 +163,8 @@ The same problem hits every script that binds its events only once: after a `Cli
 
 ## Heads-up
 
-- A component's `<script>` runs **once** on initial load. After a view transition the DOM swaps but scripts don't re-run — hook `astro:after-swap` to re-init listeners.
-- Apply dark mode on `document.documentElement` (survives the swap) and persist in `localStorage`.
+- A component's `<script>` runs **once** on initial load. After a view transition the DOM swaps but scripts don't re-run — hook `astro:after-swap` (theme) or `astro:page-load` (copy button, newsletter) to re-init listeners.
+- Dark mode is persisted in `localStorage` and re-applied on `astro:after-swap`: the `<html>` element is kept, but Astro gives it the new page's attributes, so the `dark` class is lost on every navigation. `astro:after-swap` runs right after the swap and before paint, so there is no flash.
 
 ---
 

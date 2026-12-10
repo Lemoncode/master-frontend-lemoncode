@@ -86,7 +86,8 @@ const htmlContent = await marked(content);
       });
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  // astro:page-load runs on the first load and after every ClientRouter navigation
+  document.addEventListener('astro:page-load', () => {
     document.querySelectorAll('.copy-btn').forEach(btn => {
       btn.addEventListener('click', () => copyToClipboard(btn as HTMLButtonElement));
     });

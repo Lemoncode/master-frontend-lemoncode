@@ -42,9 +42,12 @@ const { content } = Astro.props;
 
 <script>
   import { handleSubmit } from '../newsletter.business';
-  const form = document.getElementById('newsletter-form-mini');
+  // astro:page-load runs on the first load and after every ClientRouter navigation
+  document.addEventListener('astro:page-load', () => {
+    const form = document.getElementById('newsletter-form-mini');
 
-  if (form && form instanceof HTMLFormElement) {
-    form.addEventListener('submit', e => handleSubmit(e));
-  }
+    if (form && form instanceof HTMLFormElement) {
+      form.addEventListener('submit', e => handleSubmit(e));
+    }
+  });
 </script>

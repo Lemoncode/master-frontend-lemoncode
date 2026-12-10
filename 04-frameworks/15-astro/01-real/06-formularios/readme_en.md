@@ -10,15 +10,15 @@ Newsletter form: when a user subscribes, send an email via Resend through an Ast
 pnpm add resend
 ```
 
-Create a [Resend](https://resend.com/) account and get an API key. For testing use `onboarding@resend.dev` as the sender.
+Create a [Resend](https://resend.com/) account and get an API key. Until you verify a domain, Resend only sends from `onboarding@resend.dev` and **only to the email address of your Resend account**, so use that one as `TO_EMAIL`.
 
 ## 2. Env vars
 
 `.env`
 
 ```
-FROM_EMAIL=your_verified_email_here
-TO_EMAIL=recipient_email_here
+FROM_EMAIL=onboarding@resend.dev
+TO_EMAIL=the_email_of_your_resend_account
 RESEND_API_KEY=your_resend_api_key_here
 ```
 
@@ -33,12 +33,12 @@ export default defineConfig({
 +        access: 'secret',
 +        optional: false,
 +      }),
-+    FROM_EMAIL: envField.string({
++      FROM_EMAIL: envField.string({
 +        context: 'server',
 +        access: 'secret',
 +        optional: false,
 +      }),
-+    TO_EMAIL: envField.string({
++      TO_EMAIL: envField.string({
 +        context: 'server',
 +        access: 'secret',
 +        optional: false,
@@ -81,23 +81,24 @@ export const server = {
 +    input: z.object({
 +      email: z.email('Invalid email'),
 +    }),
-+    handler: async input => {
-+      try {
-+        const { email } = input;
-+        await resend.emails.send({
-+          from: FROM_EMAIL,
-+          to: TO_EMAIL,
-+          subject: 'Hello World',
-+          html: `<p>Congrats on sending your <strong>${email}</strong>!</p>`,
-+        });
-+        return { success: true, message: 'E-mail sent successfully ✅' };
-+      } catch (error) {
++    handler: async ({ email }) => {
++      // Resend does not throw on API errors: it returns { data, error }
++      const { error } = await resend.emails.send({
++        from: FROM_EMAIL,
++        to: TO_EMAIL,
++        subject: 'New newsletter subscription',
++        html: `<p>New subscriber: <strong>${email}</strong></p>`,
++      });
++      if (error) {
 +        return { success: false, message: 'There was an error sending the e-mail ❌' };
 +      }
++      return { success: true, message: 'E-mail sent successfully ✅' };
 +    },
 +  }),
 };
 ```
+
+> `resend.emails.send` does **not throw** when the API fails (wrong key, recipient not allowed…): it returns `{ data, error }`. That's why we check `error` instead of wrapping the call in a `try/catch`, which would never fire.
 
 ## 4. Wire the wide newsletter form
 
@@ -204,9 +205,9 @@ export const handleSubmit = async (event: Event) => {
 
 ## What's new in Astro 7
 
-- **`astro/zod`**: `import { z } from "astro/zod"` uses the Zod bundled with Astro — no separate install.
+- **`astro/zod` and Zod 4**: `import { z } from "astro/zod"` uses the Zod 4 bundled with Astro (since Astro 6) — no separate install. That's why the email is validated with `z.email()` (Zod 3 used `z.string().email()`).
 - **Stricter Rust compiler**: unclosed non-void tags in the form markup (e.g. a missing `</label>`) are now compile errors instead of being silently fixed.
-- **`accept: "form"` stable**: action receives `FormData` directly; works with plain HTML forms (optionally enhanced with JS).
+- **`accept: "form"`**: the action receives the form's `FormData` directly; works with plain HTML forms (optionally enhanced with JS).
 
 ---
 

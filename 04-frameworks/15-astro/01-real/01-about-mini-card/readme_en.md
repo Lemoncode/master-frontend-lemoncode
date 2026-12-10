@@ -236,10 +236,11 @@ pnpm dev
 
 ---
 
-## What's new in Astro 6
+## What's new in Astro 7
 
-- **`astro:env` stable**: `envField.string({ context: "server", access: "secret", ... })` is stable (was experimental in Astro 4). Types are generated for `astro:env/server`.
+- **`astro:env`** (stable since Astro 5): `envField.string({ context: "server", access: "secret", ... })`. Types are generated for `astro:env/server`.
 - **Clear errors if `.env` is missing**: with `optional: false`, build fails fast instead of breaking at runtime.
+- **Stricter Rust compiler**: invalid HTML nesting in the card markup (e.g. a `<div>` inside a `<p>`) is no longer auto-fixed, and unclosed non-void tags are errors.
 
 ---
 

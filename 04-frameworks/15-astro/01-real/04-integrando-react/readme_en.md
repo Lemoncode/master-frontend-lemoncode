@@ -137,10 +137,9 @@ pnpm dev
 
 ---
 
-## What's new in Astro 6
+## What's new in Astro 7
 
-- **React 19 compatible**: install `react@^19` + `react-dom@^19` + `@astrojs/react@^5`.
-- **SSR ~2x faster** for React islands.
+- **React 19 compatible**: install `react@^19` + `react-dom@^19` + `@astrojs/react@^7`.
 - **`client:*` directives unchanged**.
 
 ---

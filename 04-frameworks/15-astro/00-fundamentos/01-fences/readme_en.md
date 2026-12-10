@@ -140,9 +140,10 @@ export const setupCatFactButton = () => {
 
 ---
 
-## What's new in Astro 6
+## What's new in Astro 7
 
-- **Vite 7 integrated**: faster dev server, snappier hot-reload when editing fences or `<script>` blocks.
+- **Vite 8 integrated**: faster dev server, snappier hot-reload when editing fences or `<script>` blocks.
+- **Stricter Rust compiler**: it is now the only `.astro` compiler — unclosed non-void tags in the template are errors instead of being silently fixed.
 
 ---
 

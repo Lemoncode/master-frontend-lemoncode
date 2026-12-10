@@ -97,11 +97,69 @@ class="group-hover:text-primary-700 text-tbase-500/90 text-xl font-bold transiti
 + </script>
 ```
 
+## 4. Re-init the other scripts on `astro:page-load`
+
+The same problem hits every script that binds its events only once: after a `ClientRouter` navigation the new DOM has no listeners, so the code-block copy button and the newsletter forms stop working. Init them on `astro:page-load`, which fires on the first load **and** after every navigation.
+
+`./src/components/markdown-renderer.astro`
+
+```diff
+-  document.addEventListener('DOMContentLoaded', () => {
++  // astro:page-load runs on the first load and after every ClientRouter navigation
++  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => copyToClipboard(btn as HTMLButtonElement));
+    });
+  });
+</script>
+```
+
+`./src/pods/newsletter/components/newsletter-mini.astro`
+
+```diff
+<script>
+  import { handleSubmit } from '../newsletter.business';
+-  const form = document.getElementById('newsletter-form-mini');
++  // astro:page-load runs on the first load and after every ClientRouter navigation
++  document.addEventListener('astro:page-load', () => {
++    const form = document.getElementById('newsletter-form-mini');
+
+-  if (form && form instanceof HTMLFormElement) {
+-    form.addEventListener('submit', e => handleSubmit(e));
+-  }
++    if (form && form instanceof HTMLFormElement) {
++      form.addEventListener('submit', e => handleSubmit(e));
++    }
++  });
+</script>
+```
+
+`./src/pods/newsletter/components/newsletter-wide.astro`
+
+```diff
+<script>
+  import { handleSubmit } from '../newsletter.business';
+-  const form = document.getElementById('newsletter-form-wide');
++  // astro:page-load runs on the first load and after every ClientRouter navigation
++  document.addEventListener('astro:page-load', () => {
++    const form = document.getElementById('newsletter-form-wide');
+
+-  if (form && form instanceof HTMLFormElement) {
+-    form.addEventListener('submit', e => handleSubmit(e));
+-  }
++    if (form && form instanceof HTMLFormElement) {
++      form.addEventListener('submit', e => handleSubmit(e));
++    }
++  });
+</script>
+```
+
 ---
 
-## What's new in Astro 6
+## What's new in Astro 7
 
-- **`<ClientRouter />` replaces `<ViewTransitions />`** (alias still works, but prefer the new name).
+- **`<ClientRouter />`** is the router component (it replaced `<ViewTransitions />` in Astro 5).
+- **`astro:transitions` internal constants/helpers removed**: stick to the public API (`<ClientRouter />`, `transition:*` directives, lifecycle events).
 - **Lifecycle events unchanged**: `astro:before-preparation`, `astro:after-preparation`, `astro:before-swap`, `astro:after-swap`, `astro:page-load`.
 
 ---

@@ -103,18 +103,17 @@ export const getExperience = async () =>
 -  </ul>
 +  <div class="pl-4">
 +    {
-+      experienceContent.experienceCollection.map(exp => (
++      experienceContent.experienceCollection.map(experience => (
 +        <div class="relative flex items-baseline gap-4 before:absolute before:top-5 before:left-[5px] before:z-[-1] before:h-full before:w-0.5 before:bg-gray-300 last:before:hidden">
 +          <div class="flex flex-col">
 +            <div class="bg-primary-700 dark:border-primary-50 dark:shadow-primary-50 h-3 w-3 rounded-full shadow-[0_0_0_4px] shadow-white dark:shadow-[0_0_0_5px]" />
 +          </div>
-+
 +          <article class="pb-10">
 +            <h3 class="text-primary-700 text-lg font-bold">
-+              {exp.company} – {exp.role}
++              {experience.company} – {experience.role}
 +            </h3>
-+            <span class="text-tbase-500/90 mb-2 block text-sm font-semibold">{exp.period}</span>
-+            <p>{exp.description}</p>
++            <span class="text-tbase-500/90 mb-2 block text-sm font-semibold">{experience.period}</span>
++            <p>{experience.description}</p>
 +          </article>
 +        </div>
 +      ))

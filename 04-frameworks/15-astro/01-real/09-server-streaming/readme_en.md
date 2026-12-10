@@ -61,7 +61,7 @@ export async function getRandomCatImage(): Promise<string> {
 
 ## 4. Use the API in the home page
 
-`./src/index.astro`
+`./src/pages/index.astro`
 
 ```astro
 ---
@@ -96,7 +96,7 @@ const catImage = await getRandomCatImage();
 
 ## 5. Opt into SSR
 
-`./src/index.astro`
+`./src/pages/index.astro`
 
 ```diff
 ---
@@ -155,7 +155,7 @@ const catImage = await getRandomCatImage();
 />
 ```
 
-`./src/index.astro`
+`./src/pages/index.astro`
 
 ```diff
 ---
@@ -215,11 +215,11 @@ Astro streams components asynchronously by default — dog shows up first.
 
 ---
 
-## What's new in Astro 6
+## What's new in Astro 7
 
-- **Server Islands stable**: `server:defer` is stable in Astro 6 (was experimental).
-- **Queued Rendering (experimental)**: queue + prioritize Server Island rendering via experimental flag.
-- **Route Caching (experimental)**: cache SSR route output for a configurable TTL via experimental flag.
+- **Server Islands** (stable since Astro 5): `server:defer` needs no flag.
+- **Queued rendering is the default**: no experimental flag needed anymore.
+- **Route caching (`cache`) is stable**: cache SSR route output without an experimental flag.
 
 ---
 
@@ -227,4 +227,4 @@ Astro streams components asynchronously by default — dog shows up first.
 
 - [Astro: SSR and hybrid mode](https://docs.astro.build/en/guides/server-side-rendering/)
 - [Astro: Server Islands (`server:defer`)](https://docs.astro.build/en/guides/server-islands/)
-- [Astro 6 announcement](https://astro.build/blog/)
+- [Upgrade to Astro 7](https://docs.astro.build/en/guides/upgrade-to/v7/)

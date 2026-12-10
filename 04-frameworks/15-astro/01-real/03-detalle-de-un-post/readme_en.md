@@ -4,9 +4,9 @@
 
 Build the dynamic post detail page using `getStaticPaths` and the `slug` field.
 
-## 1. Rename to a dynamic route
+## 1. Create the dynamic route
 
-Rename `./src/pages/posts/index.astro` → `./src/pages/posts/[slug].astro`.
+Create `./src/pages/posts/[slug].astro`.
 
 ## 2. Generate the paths
 
@@ -33,7 +33,6 @@ const { entry } = Astro.props;
 
 ```diff
 ---
-- <h1>Hey I'm the post detail</h1>
 + <Layout title={entry.title}>
 +  <h2>{entry.title}</h2>
 + </Layout>

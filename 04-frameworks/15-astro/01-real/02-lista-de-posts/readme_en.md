@@ -190,9 +190,11 @@ Clicking a card gives a 404 — fixed in the next lesson.
 
 ---
 
-## What's new in Astro 6
+## What's new in Astro 7
 
-- **Live Content Collections (stable)**: if you need the posts list to refresh without rebuilding (SSR), Astro 6 supports live content collections. Here we use the Content Island client directly for full query control (sort, pagination).
+- **Queued rendering by default**: pages with many components (like a list of post cards) render more efficiently, no config needed.
+- **Stricter HTML nesting**: the Rust compiler no longer auto-fixes invalid markup — e.g. a `<div>` placed directly inside a `<ul>` must be wrapped in an `<li>`.
+- **`compressHTML` defaults to `'jsx'`**: whitespace between inline elements on separate lines is stripped; add `{" "}` where you need a space.
 
 ---
 

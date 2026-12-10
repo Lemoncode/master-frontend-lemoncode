@@ -105,11 +105,12 @@ Open the project folder in a fresh VS Code window so the plugin picks it up.
 
 ---
 
-## What's new in Astro 6
+## What's new in Astro 7
 
-- **Node.js 22.12+ required**: Astro 6 drops older Node versions to leverage native JS APIs.
-- **Vite 7 integrated**: faster dev server and hot-reload.
-- **Native Fonts API**: no more manual `<link>` to Google Fonts — Astro downloads and serves fonts from your domain.
+- **Node.js 22.23.4+ required**: Astro 7 drops older Node versions (24 LTS recommended).
+- **Vite 8 integrated**: faster dev server and hot-reload.
+- **Rust compiler only**: `.astro` files are compiled by the new Rust compiler, which is stricter — unclosed non-void tags are errors, and invalid HTML nesting (e.g. a `<div>` inside a `<p>`) is no longer auto-fixed.
+- **`compressHTML` defaults to `'jsx'`**: whitespace between inline elements on separate lines is stripped; add `{" "}` where you need a space.
 
 ---
 

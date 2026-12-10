@@ -205,9 +205,10 @@ export const handleSubmit = async (event: Event) => {
 
 ---
 
-## What's new in Astro 6
+## What's new in Astro 7
 
-- **`astro:schema` + Zod 4**: `import { z } from "astro:schema"` uses Zod 4 bundled with Astro 6 — no separate install.
+- **`astro/zod`**: `import { z } from "astro/zod"` uses the Zod bundled with Astro — no separate install.
+- **Stricter Rust compiler**: unclosed non-void tags in the form markup (e.g. a missing `</label>`) are now compile errors instead of being silently fixed.
 - **`accept: "form"` stable**: action receives `FormData` directly; works with plain HTML forms (optionally enhanced with JS).
 
 ---

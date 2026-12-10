@@ -108,6 +108,7 @@ const dogImageUrls = response?.message ?? [imageError];
     </div>
     <a href="/about">Go to about page</a>
 +  </BaseLayout>
+-  </body>
 - </html>
 
 <script>
@@ -188,7 +189,7 @@ pnpm dev
 
 ---
 
-## 6. Web fonts in the layout — classic vs Astro 6
+## 6. Web fonts in the layout — classic vs Astro Fonts API
 
 ### Classic: `<link>` to Google Fonts
 
@@ -209,7 +210,7 @@ pnpm dev
 body { font-family: "Roboto", sans-serif; }
 ```
 
-### Modern: Astro 6 Fonts API
+### Modern: Astro Fonts API
 
 **1. Declare the font in `astro.config.mjs`:**
 
@@ -252,7 +253,7 @@ import { Font } from "astro:assets";
 
 ### Why the Fonts API is better
 
-|                          | Classic `<link>`               | Astro 6 Fonts API                |
+|                          | Classic `<link>`               | Astro Fonts API                  |
 | ------------------------ | ------------------------------ | -------------------------------- |
 | Font served from         | Google CDN (external)          | Your own domain                  |
 | Privacy                  | Google sees user IP            | No external requests             |

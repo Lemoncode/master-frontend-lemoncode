@@ -203,15 +203,30 @@ interface Props {
         </div>
 ```
 
+`./src/pages/index.astro`
+
+```diff
+---
++ // Rendered on each request so the post cards show the live like count
++ export const prerender = false;
++
+import Layout from '#layouts/layout.astro';
+```
+
+> With the Node adapter pages are still prerendered by default. Without `prerender = false` the home would be generated at build time and always show the build-time count (0). In `pnpm dev` everything renders on request, so you don't notice it there.
+
 > `actions.X(...)` from the client → HTTP. `Astro.callAction(actions.X, input)` from a `.astro` frontmatter → in-process.
+
+> To run the production build: secrets from `astro:env` are read at runtime, so start the server with `node --env-file=.env dist/server/entry.mjs` (`pnpm preview` does not load them).
 
 ---
 
-## What's new in Astro 6
+## What's new in Astro 7
 
-- **Zod 4 via `astro/zod`**: no need to install Zod separately.
-- **CSP stable**: `security.csp` block in `astro.config.mjs` is now stable.
-- **`@astrojs/node` v10**: compatible with Astro 6, same `standalone` / `middleware` modes.
+- **`@astrojs/node` v11**: compatible with Astro 7, same `standalone` / `middleware` modes.
+- **Zod via `astro/zod`**: no need to install Zod separately.
+- **Route caching (`cache`) and `logger` are stable**: useful once pages are rendered on demand like here.
+- **Queued rendering by default**: on-demand pages render more efficiently, no config needed.
 
 ---
 

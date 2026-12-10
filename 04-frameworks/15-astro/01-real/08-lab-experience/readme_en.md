@@ -16,7 +16,14 @@ Target:
 
 ## 2. Content Island model
 
-![Experience and ExperienceSection model](./content/model.jpg)
+| Content type | Field | Type |
+| --- | --- | --- |
+| **ExperienceSection** | `title` | text |
+| | `experienceCollection` | list of **Experience** (related content) |
+| **Experience** | `company` | text |
+| | `role` | text |
+| | `period` | text (e.g. "2021 – Present") |
+| | `description` | text |
 
 - **Experience Section**: list header + nested experiences.
 - **Experience**: single role.
@@ -28,7 +35,8 @@ Target:
 ```ts
 export interface Experience {
   id: string;
-  language: "en";
+  language: 'en';
+  lastUpdate: string; // ISO 8601 date, e.g. 2021-09-10T19:30:00.000Z
   company: string;
   role: string;
   period: string;
@@ -37,7 +45,8 @@ export interface Experience {
 
 export interface ExperienceSection {
   id: string;
-  language: "en";
+  language: 'en';
+  lastUpdate: string; // ISO 8601 date, e.g. 2021-09-10T19:30:00.000Z
   title: string;
   experienceCollection: Experience[];
 }
@@ -48,12 +57,12 @@ export interface ExperienceSection {
 `./src/pods/experience-collection/experience-collection.api.ts`
 
 ```ts
-import client from "#lib/client.ts";
-import type { ExperienceSection } from "./experience-collection.model";
+import client from '#lib/client.ts';
+import type { ExperienceSection } from './experience-collection.model';
 
 export const getExperience = async () =>
   await client.getContent<ExperienceSection>({
-    contentType: "ExperienceSection",
+    contentType: 'ExperienceSection',
     includeRelatedContent: true,
   });
 ```
@@ -67,13 +76,12 @@ export const getExperience = async () =>
 - const experienceContent = {
 -  title: 'Experience',
 - };
-+ import { getExperience } from "./experience-collection.api";
++ import { getExperience } from './experience-collection.api';
 + const experienceContent = await getExperience();
 ---
 
 <section class="flex flex-1 flex-col gap-10 px-6" aria-labelledby="experience-section-heading">
--  <h2 class="text-tbase-500/90 text-3xl font-bold" id="experience-section-heading">{experienceContent.title}</h2>
-+ <h2 class="text-tbase-500/90 text-3xl font-bold" id="experience-section-heading">{experienceContent.title}</h2>
+  <h2 class="text-tbase-500/90 text-3xl font-bold" id="experience-section-heading">{experienceContent.title}</h2>
 +  <ul>
 +    {experienceContent.experienceCollection.map((experience) => (
 +      <li>
@@ -88,6 +96,8 @@ export const getExperience = async () =>
 
 ## 6. Add styles
 
+A `<ol>` keeps the list semantics (it's an ordered timeline) while Tailwind removes the bullets; each `<li>` draws the dot and the vertical line with `before:`.
+
 ```diff
 <section class="flex flex-1 flex-col gap-10 px-6" aria-labelledby="experience-section-heading">
   <h2 class="text-tbase-500/90 text-3xl font-bold" id="experience-section-heading">{experienceContent.title}</h2>
@@ -99,12 +109,12 @@ export const getExperience = async () =>
 -        <p>{experience.period}</p>
 -        <p>{experience.description}</p>
 -      </li>
--      ))}
+-    ))}
 -  </ul>
-+  <div class="pl-4">
++  <ol class="pl-4">
 +    {
 +      experienceContent.experienceCollection.map(experience => (
-+        <div class="relative flex items-baseline gap-4 before:absolute before:top-5 before:left-[5px] before:z-[-1] before:h-full before:w-0.5 before:bg-gray-300 last:before:hidden">
++        <li class="relative flex items-baseline gap-4 before:absolute before:top-5 before:left-[5px] before:z-[-1] before:h-full before:w-0.5 before:bg-gray-300 last:before:hidden">
 +          <div class="flex flex-col">
 +            <div class="bg-primary-700 dark:border-primary-50 dark:shadow-primary-50 h-3 w-3 rounded-full shadow-[0_0_0_4px] shadow-white dark:shadow-[0_0_0_5px]" />
 +          </div>
@@ -115,10 +125,10 @@ export const getExperience = async () =>
 +            <span class="text-tbase-500/90 mb-2 block text-sm font-semibold">{experience.period}</span>
 +            <p>{experience.description}</p>
 +          </article>
-+        </div>
++        </li>
 +      ))
 +    }
-+  </div>
++  </ol>
 </section>
 ```
 

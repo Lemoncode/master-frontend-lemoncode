@@ -2,6 +2,8 @@
 
 > Node.js 24.15 LTS + pnpm required. See [SETUP-PNPM.md](../../SETUP-PNPM.md).
 
+Start from the previous demo **05-layout**.
+
 ## 1. Folder structure
 
 ```
@@ -73,15 +75,15 @@ Sample posts available at: https://github.com/content-island/demos-academia-midu
 
 ```diff
   <h1>{title}</h1>
-	<DogPics urls={dogImageUrls} />
-	<div>
-		<button id="cat-image-button">Get Cat Image</button>
-	</div>
-	<div>
-		<img id="cat-image" style="max-width: 400px; height: auto;"/>
-	</div>
--	<a href="/about">Go to about page</a>
-+	<a href="/about">Go to about page</a>{" "}
+  <DogPics urls={dogImageUrls} />
+  <div>
+    <button id="cat-image-button">Get Cat Image</button>
+  </div>
+  <div>
+    <img id="cat-image" style="max-width: 400px; height: auto;" />
+  </div>
+- <a href="/about">Go to about page</a>
++ <a href="/about">Go to about page</a>{" "}
 + <a href="/blog">Go to blog page</a>
 ```
 

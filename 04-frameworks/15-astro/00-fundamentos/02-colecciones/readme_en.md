@@ -8,7 +8,7 @@
 
 ```diff
 ---
-const title = "Hello world !";
+const title = "Hello world!!";
 const imageError =
   "https://www.publicdomainpictures.net/pictures/190000/nahled/sad-dog-1468499671wYW.jpg";
 - const res = await fetch("https://dog.ceo/api/breeds/image/random");

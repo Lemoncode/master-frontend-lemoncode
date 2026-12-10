@@ -112,8 +112,8 @@ const dogImageUrls = response?.message ?? [imageError];
 - </html>
 
 <script>
-  import { setupCatFactButton } from "./cat";
-  setupCatFactButton();
+  import { setupCatImageButton } from "../scripts/cat";
+  setupCatImageButton();
 </script>
 ```
 

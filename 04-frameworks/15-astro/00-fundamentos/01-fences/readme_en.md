@@ -10,13 +10,14 @@ Start from the previous demo **00-creando-proyecto**. Copy it to a clean folder,
 
 ```diff
 ---
-+ const title = "Hello world !!";
++ const title = "Hello world!!";
 ---
 
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Astro</title>
@@ -36,7 +37,7 @@ pnpm dev
 
 ```diff
 ---
-const title = "Hello world !!";
+const title = "Hello world!!";
 + const imageError = "https://www.publicdomainpictures.net/pictures/190000/nahled/sad-dog-1468499671wYW.jpg";
 + const res = await fetch("https://dog.ceo/api/breeds/image/random");
 + const response = await res.json();
@@ -62,7 +63,7 @@ pnpm build
 
 ```diff
 		<h1>{title}</h1>
-		<img src={dogImageUrl} alt="Random Dog" />
+		<img src={dogImageUrl} alt="Random Dog" style="max-width: 400px; height: auto;" />
 +  <div>
 +		  <button id="cat-image-button">Get Cat Image</button>
 +  </div>
@@ -97,7 +98,9 @@ pnpm dev
 
 ## 5. Bonus — extract the client script to a `.ts` file
 
-`./src/pages/cat.ts`
+`./src/scripts/cat.ts`
+
+> Put it in `src/scripts/`, not `src/pages/`: every `.ts`/`.js` file inside `src/pages/` becomes an API route (here `/cat`), and the build warns that it has no `GET` handler.
 
 ```ts
 const getCatImage = async () => {
@@ -106,14 +109,14 @@ const getCatImage = async () => {
   return data[0].url;
 };
 
-export const setupCatFactButton = () => {
+export const setupCatImageButton = () => {
   const button = document.getElementById("cat-image-button");
   const imageEl = document.getElementById("cat-image") as HTMLImageElement;
 
   if (button && imageEl) {
     button.addEventListener("click", async () => {
-      const fact = await getCatImage();
-      imageEl.src = fact;
+      const imageUrl = await getCatImage();
+      imageEl.src = imageUrl;
     });
   }
 };
@@ -123,8 +126,8 @@ export const setupCatFactButton = () => {
 
 ```diff
 <script>
-+ import { setupCatFactButton } from "./cat";
-+ setupCatFactButton();
++ import { setupCatImageButton } from "../scripts/cat";
++ setupCatImageButton();
 - const button = document.getElementById("cat-image-button");
 - const imageEl = document.getElementById("cat-image") as HTMLImageElement;
 -

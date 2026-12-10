@@ -4,14 +4,14 @@ const getCatImage = async () => {
   return data[0].url;
 };
 
-export const setupCatFactButton = () => {
+export const setupCatImageButton = () => {
   const button = document.getElementById("cat-image-button");
   const imageEl = document.getElementById("cat-image") as HTMLImageElement;
 
   if (button && imageEl) {
     button.addEventListener("click", async () => {
-      const fact = await getCatImage();
-      imageEl.src = fact;
+      const imageUrl = await getCatImage();
+      imageEl.src = imageUrl;
     });
   }
 };

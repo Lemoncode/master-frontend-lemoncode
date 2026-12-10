@@ -176,7 +176,7 @@ const { gobackText, publishedText, date } = Astro.props;
     {publishedText}{' '}
     <time datetime={date}>
       {
-        new Date(date).toLocaleDateString(dateLocale, {
+        new Date(date).toLocaleDateString('en-US', {
           year: 'numeric',
           month: 'long',
           day: 'numeric',
@@ -263,6 +263,10 @@ import Header from '#pods/post/components/header.astro';
 ```
 
 ## 10. Render Markdown content
+
+`MarkdownRenderer` already ships with the starter: it turns Markdown into HTML with _marked_ and highlights code with _highlight.js_.
+
+> The _marked_ setup lives in `src/components/markdown.ts` and is created once, when the module loads. Inside the component's frontmatter it would be configured again on every render (on every request with SSR).
 
 `./src/pods/post/components/body.astro`
 

@@ -26,9 +26,10 @@ Already preconfigured in `pnpm-workspace.yaml`:
 
 ```yaml
 allowBuilds:
-  esbuild: true
   sharp: true
 ```
+
+`sharp` (image processing) needs to compile its native binaries. Since Astro 7 uses Vite 8, `esbuild` is no longer installed.
 
 If you see `[ERR_PNPM_IGNORED_BUILDS]` elsewhere:
 
@@ -38,7 +39,7 @@ pnpm approve-builds --all
 
 ## 4. Project structure
 
-- **Assets** — images, fonts, static resources.
+- **Assets** — SVG icons and shapes.
 - **Styles** — global styles + Tailwind config.
 - **Components** — reusable building blocks.
 - **Layouts** — page wrappers (with named slots in this project).
@@ -56,7 +57,7 @@ export default defineConfig({
 });
 ```
 
-`tsconfig.json` defines a `#/` path alias for clean imports.
+Imports use the `#` prefix (e.g. `#components/hero.astro`) instead of long relative paths. It is defined in the `imports` field of `package.json` (Node subpath imports) and in `paths` in `tsconfig.json`.
 
 ---
 

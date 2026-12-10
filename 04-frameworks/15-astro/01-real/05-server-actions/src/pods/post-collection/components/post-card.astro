@@ -7,7 +7,7 @@ interface Props {
   likes: number;
 }
 const { post, likes } = Astro.props;
-const readTimeLabel = 'min read';
+const dateLocale = 'en-US';
 ---
 
 <a
@@ -27,7 +27,7 @@ const readTimeLabel = 'min read';
       <div>
         <time datetime={post.date} class="mb-1 block text-xs">
           {
-            new Date(post.date).toLocaleDateString('en-US', {
+            new Date(post.date).toLocaleDateString(dateLocale, {
               year: 'numeric',
               month: 'long',
               day: 'numeric',
@@ -43,7 +43,7 @@ const readTimeLabel = 'min read';
       </div>
 
       <div class="flex items-center gap-4">
-        <span class="text-xs">{post.readTime} {readTimeLabel}</span>
+        <span class="text-xs">{post.readTime}</span>
         <div class="flex items-center gap-1">
           <HeartIcon class="h-5 w-5" />
           <span class="text-xs">{likes}</span>

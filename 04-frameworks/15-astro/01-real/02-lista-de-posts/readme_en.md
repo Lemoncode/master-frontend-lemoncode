@@ -14,13 +14,14 @@ import type { Media } from '@content-island/api-client';
 export interface Post {
   id: string;
   language: 'en';
+  lastUpdate: string; // Stores the date in ISO 8601 format. For example: 2021-09-10T19:30:00.000Z
   title: string;
   slug: string;
   date: string; // ISO 8601, e.g. 2021-09-10T19:30:00.000Z
   summary: string;
   image: Media;
   content: string;
-  readTime: number;
+  readTime: string; // e.g. "9 min read"
 }
 ```
 
@@ -63,7 +64,6 @@ const posts = await getAllPosts();
 ```diff
 ---
 import Layout from '#layouts/layout.astro';
-import { getCollection } from 'astro:content';
 import Hero from '#components/hero.astro';
 import MiniBioPod from '#pods/mini-bio/mini-bio.pod.astro';
 import NewsletterPod from '#pods/newsletter/newsletter.pod.astro';
@@ -105,31 +105,31 @@ interface Props {
   post: Post;
 }
 const { post } = Astro.props;
-const readTimeLabel = 'min read';
+const dateLocale = 'en-US';
 ---
 ```
 
-> Tip: pull HTML literals (like `readTimeLabel`) into frontmatter variables — easier i18n / text changes later.
+> Tip: pull HTML literals (like `dateLocale`) into frontmatter variables — easier i18n / text changes later.
 
 ```astro
 <a
   href={`/posts/${post.slug}`}
-  class="@container rounded-4xl group cursor-pointer transition-shadow duration-300 hover:shadow-lg"
+  class="group @container cursor-pointer rounded-4xl transition-shadow duration-300 hover:shadow-lg"
 >
-  <article class="@lg:flex-row flex h-full flex-col">
-    <div class="rounded-4xl @lg:flex-1 aspect-[16/9] overflow-hidden bg-gray-300">
+  <article class="flex h-full flex-col @lg:flex-row">
+    <div class="aspect-[16/9] overflow-hidden rounded-4xl bg-gray-300 @lg:flex-1">
       <img
         src={post.image.url}
         alt={post.title}
-        class="rounded-4xl h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.06]"
+        class="h-full w-full rounded-4xl object-cover transition-transform duration-300 group-hover:scale-[1.06]"
         aria-hidden="true"
       />
     </div>
-    <div class="@lg:flex-2 flex flex-1 flex-col justify-between gap-6 p-4">
+    <div class="flex flex-1 flex-col justify-between gap-6 p-4 @lg:flex-2">
       <div>
         <time datetime={post.date} class="mb-1 block text-xs">
           {
-            new Date(post.date).toLocaleDateString('en-US', {
+            new Date(post.date).toLocaleDateString(dateLocale, {
               year: 'numeric',
               month: 'long',
               day: 'numeric',
@@ -145,7 +145,7 @@ const readTimeLabel = 'min read';
       </div>
 
       <div class="flex items-center gap-4">
-        <span class="text-xs">{post.readTime} {readTimeLabel}</span>
+        <span class="text-xs">{post.readTime}</span>
         <div class="flex items-center gap-1">
           <HeartIcon class="h-5 w-5" />
           <span class="text-xs">{6}</span>
@@ -178,11 +178,10 @@ const posts = await getAllPosts();
 
 ```diff
 <section class="flex flex-1 flex-col gap-9">
+-  {posts.map(post => <PostCard post={post} />)}
 +  <div class="grid max-w-[895px] gap-8 xl:grid-cols-2">
-
-  {posts.map(post => <PostCard post={post} />)}
++    {posts.map(post => <PostCard post={post} />)}
 +  </div>
-
 </section>
 ```
 

@@ -104,7 +104,6 @@ const likeCount = 6;
 const postContent = {
   backButton: 'Go back',
   published: 'Published',
-  minRead: 'min read',
 };
 ---
 
@@ -177,7 +176,7 @@ const { gobackText, publishedText, date } = Astro.props;
     {publishedText}{' '}
     <time datetime={date}>
       {
-        new Date(date).toLocaleDateString('en-US', {
+        new Date(date).toLocaleDateString(dateLocale, {
           year: 'numeric',
           month: 'long',
           day: 'numeric',
@@ -217,10 +216,9 @@ import type { Post } from '#pods/post-collection/post-collection.model';
 interface Props {
   entry: Post;
   likeCount: number;
-  minReadText: string;
 }
 
-const { entry, likeCount, minReadText } = Astro.props;
+const { entry, likeCount } = Astro.props;
 ---
 
 <div class="flex flex-col gap-6">
@@ -229,7 +227,7 @@ const { entry, likeCount, minReadText } = Astro.props;
   </h1>
 
   <div class="border-tbase-500/40 mb-2 flex items-center justify-between gap-4 border-y py-2">
-    <p class="text-xs">{entry.readTime} {minReadText}</p>
+    <p class="text-xs">{entry.readTime}</p>
     <div class="flex items-center">
       <button
         type="button"
@@ -258,7 +256,7 @@ import Header from '#pods/post/components/header.astro';
 
 <section class="flex shrink-1 grow flex-col gap-12 px-6 py-4">
   <Header gobackText={postContent.backButton} publishedText={postContent.published} date={postEntry.date} />
-+  <Body entry={postEntry} likeCount={likeCount} minReadText={postContent.minRead} />
++  <Body entry={postEntry} likeCount={likeCount} />
 -  <div>{postEntry.title}</div>
 -  <div>{postEntry.content}</div>
 </section>

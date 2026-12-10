@@ -140,7 +140,7 @@ import { useState, useEffect } from 'react';
 
 ```diff
   <div class="border-tbase-500/40 mb-2 flex items-center justify-between gap-4 border-y py-2">
-    <p class="text-xs">{entry.readTime} {minReadText}</p>
+    <p class="text-xs">{entry.readTime}</p>
 -    <LikeButton client:load />
 +    <LikeButton client:load slug={entry.slug} />
   </div>

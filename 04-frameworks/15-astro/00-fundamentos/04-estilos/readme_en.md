@@ -137,6 +137,8 @@ const { urls } = Astro.props;
 + </section>
 ```
 
+> ⚠️ Remember to **remove the inline `style`** from the `<img>`. A `style="…"` on the element itself beats any rule in the `<style>` block: if you keep it, `max-width: 200px` and `height: auto` override the `width: 100%` and `height: 200px` of the `img` rule, and the photos end up narrower than the card, with different heights and white space below.
+
 ```bash
 pnpm dev
 ```

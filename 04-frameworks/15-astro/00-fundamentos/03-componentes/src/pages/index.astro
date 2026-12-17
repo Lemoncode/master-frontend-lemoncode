@@ -19,9 +19,7 @@ const dogImageUrls = response?.message ?? [imageError];
   </head>
   <body>
     <h1>{title}</h1>
-    <div>
-      <DogPics urls={dogImageUrls} />
-    </div>
+    <DogPics urls={dogImageUrls} />
     <div>
       <button id="cat-image-button">Get Cat Image</button>
     </div>
@@ -32,6 +30,6 @@ const dogImageUrls = response?.message ?? [imageError];
 </html>
 
 <script>
-  import { setupCatFactButton } from "./cat";
-  setupCatFactButton();
+  import { setupCatImageButton } from "../scripts/cat";
+  setupCatImageButton();
 </script>

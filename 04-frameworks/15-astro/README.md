@@ -1,4 +1,4 @@
-# Demos Sesiónv - Introducción a Astro + Headless CMS
+# Demos Sesión - Introducción a Astro + Headless CMS
 
 Guías y demos de la sesión "Introducción a Astro + Headless CMS" del [Máster Front End Lemoncode](https://lemoncode.net/master-frontend#master-frontend/inicio)
 

@@ -2,6 +2,8 @@
 
 > Node.js 24.15 LTS + pnpm required. See [SETUP-PNPM.md](../../SETUP-PNPM.md).
 
+Start from the previous demo **02-colecciones**.
+
 ## 1. Props refresher
 
 Props are passed parent → child via attributes, typed with a `Props` interface and read from `Astro.props`:
@@ -48,8 +50,8 @@ const { urls } = Astro.props;
 
 ```diff
 ---
-+ import DogPics from '../components/DogPics.astro';
-const title = "Hola world !!";
++ import DogPics from "../components/DogPics.astro";
+const title = "Hello world!!";
 const imageError =
   "https://www.publicdomainpictures.net/pictures/190000/nahled/sad-dog-1468499671wYW.jpg";
 const res = await fetch("https://dog.ceo/api/breeds/image/random/5");
@@ -63,22 +65,22 @@ const dogImageUrls = response?.message ?? [imageError];
     <h1>{title}</h1>
 -    <div>
 -      {
--        dogImageUrls.map((url: string) => (
+-        dogImageUrls.map((dogImageUrl: string) => (
 -          <img
--            src={url}
+-            src={dogImageUrl}
 -            alt="Random Dog"
--            style="max-width:200px;height:auto;"
+-            style="max-width: 200px; height: auto; margin: 10px;"
 -          />
 -        ))
 -      }
 -    </div>
 +    <DogPics urls={dogImageUrls} />
     <div>
-			<button id="cat-image-button">Get Cat Image</button>
-		</div>
-		<div>
-			<img id="cat-image" style="max-width: 400px; height: auto;"/>
-		</div>
+      <button id="cat-image-button">Get Cat Image</button>
+    </div>
+    <div>
+      <img id="cat-image" style="max-width: 400px; height: auto;" />
+    </div>
   </body>
 ```
 

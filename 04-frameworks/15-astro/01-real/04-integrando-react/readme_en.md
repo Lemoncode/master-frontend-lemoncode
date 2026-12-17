@@ -21,7 +21,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
 +  integrations: [react()],
   vite: {
-    plugins: /** @type {any} */ ([tailwindcss()]),
+    plugins: [tailwindcss()],
   },
   env: {
     schema: {
@@ -29,12 +29,25 @@ export default defineConfig({
         context: 'server',
         access: 'secret',
         optional: false,
-        default: 'INFORM_VALID_TOKEN',
       }),
     },
   },
 });
 ```
+
+Tell TypeScript that `.tsx` files use React's JSX in `./tsconfig.json`:
+
+```diff
+  "compilerOptions": {
++    "jsx": "react-jsx",
++    "jsxImportSource": "react",
+    "paths": {
+      "#*": ["./src/*"]
+    }
+  }
+```
+
+> `pnpm astro add react` does all of this for you (packages, `astro.config.mjs` and `tsconfig.json`). Here we do it by hand to see each piece.
 
 ## 2. React component
 
@@ -70,7 +83,7 @@ export const LikeButton: React.FC = () => {
       >
         <svg
           aria-hidden="true"
-          className="h-5.5 w-5.5 flex items-center justify-center transition-colors duration-300 group-hover:text-red-500"
+          className="flex h-5.5 w-5.5 items-center justify-center transition-colors duration-300 group-hover:text-red-500"
           xmlns="http://www.w3.org/2000/svg"
           width="1em"
           height="1em"
@@ -103,17 +116,17 @@ import MarkdownRenderer from '#components/markdown-renderer.astro';
 
 interface Props {
   entry: Post;
-  likeCount: number;
-  minReadText: string;
+-  likeCount: number;
 }
 
-const { entry, likeCount, minReadText } = Astro.props;
+- const { entry, likeCount } = Astro.props;
++ const { entry } = Astro.props;
 ---
 ```
 
 ```diff
   <div class="border-tbase-500/40 mb-2 flex items-center justify-between gap-4 border-y py-2">
-    <p class="text-xs">{entry.readTime} {minReadText}</p>
+    <p class="text-xs">{entry.readTime}</p>
 -    <div class="flex items-center">
 -      <button
 -        type="button"
@@ -131,16 +144,32 @@ const { entry, likeCount, minReadText } = Astro.props;
 
 > Without `client:load` the button renders but is dead (SSR only). Other directives: `client:idle`, `client:visible`, `client:only`.
 
+The like count now lives in the React component, so remove the fixed `likeCount` from the post pod:
+
+`./src/pods/post/post.pod.astro`
+
+```diff
+- const likeCount = 6;
+-
+const postContent = {
+```
+
+```diff
+-  <Body entry={postEntry} likeCount={likeCount} />
++  <Body entry={postEntry} />
+```
+
+> All posts share the same `likes` key in `localStorage`, so they share the counter. It is a simplification: in the next demo the likes are stored per post on the server.
+
 ```bash
 pnpm dev
 ```
 
 ---
 
-## What's new in Astro 6
+## What's new in Astro 7
 
-- **React 19 compatible**: install `react@^19` + `react-dom@^19` + `@astrojs/react@^5`.
-- **SSR ~2x faster** for React islands.
+- **React 19 compatible**: install `react@^19` + `react-dom@^19` + `@astrojs/react@^7`.
 - **`client:*` directives unchanged**.
 
 ---

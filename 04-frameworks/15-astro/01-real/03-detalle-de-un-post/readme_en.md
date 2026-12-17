@@ -4,9 +4,9 @@
 
 Build the dynamic post detail page using `getStaticPaths` and the `slug` field.
 
-## 1. Rename to a dynamic route
+## 1. Create the dynamic route
 
-Rename `./src/pages/posts/index.astro` → `./src/pages/posts/[slug].astro`.
+Create `./src/pages/posts/[slug].astro`.
 
 ## 2. Generate the paths
 
@@ -33,7 +33,6 @@ const { entry } = Astro.props;
 
 ```diff
 ---
-- <h1>Hey I'm the post detail</h1>
 + <Layout title={entry.title}>
 +  <h2>{entry.title}</h2>
 + </Layout>
@@ -105,7 +104,6 @@ const likeCount = 6;
 const postContent = {
   backButton: 'Go back',
   published: 'Published',
-  minRead: 'min read',
 };
 ---
 
@@ -218,10 +216,9 @@ import type { Post } from '#pods/post-collection/post-collection.model';
 interface Props {
   entry: Post;
   likeCount: number;
-  minReadText: string;
 }
 
-const { entry, likeCount, minReadText } = Astro.props;
+const { entry, likeCount } = Astro.props;
 ---
 
 <div class="flex flex-col gap-6">
@@ -230,7 +227,7 @@ const { entry, likeCount, minReadText } = Astro.props;
   </h1>
 
   <div class="border-tbase-500/40 mb-2 flex items-center justify-between gap-4 border-y py-2">
-    <p class="text-xs">{entry.readTime} {minReadText}</p>
+    <p class="text-xs">{entry.readTime}</p>
     <div class="flex items-center">
       <button
         type="button"
@@ -259,13 +256,17 @@ import Header from '#pods/post/components/header.astro';
 
 <section class="flex shrink-1 grow flex-col gap-12 px-6 py-4">
   <Header gobackText={postContent.backButton} publishedText={postContent.published} date={postEntry.date} />
-+  <Body entry={postEntry} likeCount={likeCount} minReadText={postContent.minRead} />
++  <Body entry={postEntry} likeCount={likeCount} />
 -  <div>{postEntry.title}</div>
 -  <div>{postEntry.content}</div>
 </section>
 ```
 
 ## 10. Render Markdown content
+
+`MarkdownRenderer` already ships with the starter: it turns Markdown into HTML with _marked_ and highlights code with _highlight.js_.
+
+> The _marked_ setup lives in `src/components/markdown.ts` and is created once, when the module loads. Inside the component's frontmatter it would be configured again on every render (on every request with SSR).
 
 `./src/pods/post/components/body.astro`
 

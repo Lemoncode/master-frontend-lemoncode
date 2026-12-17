@@ -63,16 +63,14 @@
       html.classList.add('dark');
     }
 
-    // Limpiar el listener anterior si existe
-    button?.removeEventListener('click', handleThemeToggle);
-
-    // Agregar nuevo listener
+    // After a navigation the header is a new element, so the listener is added to the new button
     button?.addEventListener('click', handleThemeToggle);
   };
 
-  // Inicializar al cargar
+  // First load
   initThemeToggle();
 
-  // Re inicializar después de cada transición de vista
+  // After every ClientRouter navigation: the new page replaces the <html> attributes
+  // (losing the `dark` class) and the header, so apply the theme and bind the button again
   document.addEventListener('astro:after-swap', initThemeToggle);
 </script>

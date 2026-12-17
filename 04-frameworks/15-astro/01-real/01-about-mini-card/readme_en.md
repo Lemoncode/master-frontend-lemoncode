@@ -15,27 +15,26 @@ pnpm add @content-island/api-client
 `.env`
 
 ```
-CONTENT_ISLAND_SECRET_TOKEN=98bfcafff2e649ed1fccec36abde3379
+CONTENT_ISLAND_SECRET_TOKEN=<tu-token-de-content-island>
 ```
 
 `./astro.config.mjs`
 
 ```diff
 - import { defineConfig } from 'astro/config';
-+ import { defineConfig, envField } from "astro/config";
++ import { defineConfig, envField } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   vite: {
-    plugins: /** @type {any} */ ([tailwindcss()]),
+    plugins: [tailwindcss()],
   },
 +  env: {
 +    schema: {
 +      CONTENT_ISLAND_SECRET_TOKEN: envField.string({
-+        context: "server",
-+        access: "secret",
++        context: 'server',
++        access: 'secret',
 +        optional: false,
-+        default: "INFORM_VALID_TOKEN",
 +      }),
 +    },
 +  },
@@ -43,10 +42,12 @@ export default defineConfig({
 ```
 
 ```bash
-pnpm build
+pnpm astro sync
 ```
 
-(Generates the type definitions for `astro:env/server`.)
+(Generates the type definitions for `astro:env/server`; `pnpm dev` also does it.)
+
+> `.env` is already in `.gitignore`: never commit your token. Without `default`, if the variable is missing Astro stops with `CONTENT_ISLAND_SECRET_TOKEN is missing` instead of a confusing API error.
 
 ## 3. Create the API client
 
@@ -70,11 +71,12 @@ export default client;
 ```diff
 export type MiniBioType = 'hero' | 'card';
 
-+ import type { Media } from "@content-island/api-client";
++ import type { Media } from '@content-island/api-client';
 +
 + export interface MiniBio {
 +  id: string;
-+  language: "en";
++  language: 'en';
++  lastUpdate: string; // ISO 8601 date, e.g. 2021-09-10T19:30:00.000Z
 +  title: string;
 +  name: string;
 +  role: string;
@@ -105,8 +107,8 @@ export const getMiniBio = async () =>
 ```diff
 ---
 + import { getMiniBio } from './mini-bio.api';
-import MiniBioHero from './components/mini-bio-hero.astro';
 import MiniBioCard from './components/mini-bio-card.astro';
+import MiniBioHero from './components/mini-bio-hero.astro';
 import type { MiniBioType } from './mini-bio.model';
 
 interface Props {
@@ -114,7 +116,6 @@ interface Props {
 }
 
 const { type } = Astro.props;
-
 + const miniBio = await getMiniBio();
 ---
 
@@ -236,10 +237,11 @@ pnpm dev
 
 ---
 
-## What's new in Astro 6
+## What's new in Astro 7
 
-- **`astro:env` stable**: `envField.string({ context: "server", access: "secret", ... })` is stable (was experimental in Astro 4). Types are generated for `astro:env/server`.
+- **`astro:env`** (stable since Astro 5): `envField.string({ context: "server", access: "secret", ... })`. Types are generated for `astro:env/server`.
 - **Clear errors if `.env` is missing**: with `optional: false`, build fails fast instead of breaking at runtime.
+- **Stricter Rust compiler**: invalid HTML nesting in the card markup (e.g. a `<div>` inside a `<p>`) is no longer auto-fixed, and unclosed non-void tags are errors.
 
 ---
 

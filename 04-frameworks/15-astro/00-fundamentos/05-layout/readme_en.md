@@ -2,6 +2,8 @@
 
 > Node.js 24.15 LTS + pnpm required. See [SETUP-PNPM.md](../../SETUP-PNPM.md).
 
+Start from the previous demo **04-estilos**.
+
 ## 1. Add a second page
 
 `./src/pages/about.astro`
@@ -15,6 +17,7 @@ import "../styles.css";
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>Astro</title>
@@ -32,7 +35,6 @@ import "../styles.css";
   <body>
     <h1>{title}</h1>
     <DogPics urls={dogImageUrls} />
-
     <div>
       <button id="cat-image-button">Get Cat Image</button>
     </div>
@@ -60,6 +62,7 @@ import "../styles.css";
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>Astro</title>
@@ -79,7 +82,7 @@ import "../styles.css";
 - import "../styles.css";
 + import BaseLayout from "../layouts/BaseLayout.astro";
 import DogPics from "../components/DogPics.astro";
-const title = "Hello World !";
+const title = "Hello world!!";
 const imageError =
   "https://www.publicdomainpictures.net/pictures/190000/nahled/sad-dog-1468499671wYW.jpg";
 const res = await fetch("https://dog.ceo/api/breeds/image/random/5");
@@ -91,6 +94,7 @@ const dogImageUrls = response?.message ?? [imageError];
 -  <head>
 -    <meta charset="utf-8" />
 -    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+-    <link rel="icon" href="/favicon.ico" />
 -    <meta name="viewport" content="width=device-width" />
 -    <meta name="generator" content={Astro.generator} />
 -    <title>Astro</title>
@@ -99,7 +103,6 @@ const dogImageUrls = response?.message ?? [imageError];
 + <BaseLayout>
     <h1>{title}</h1>
     <DogPics urls={dogImageUrls} />
-
     <div>
       <button id="cat-image-button">Get Cat Image</button>
     </div>
@@ -108,11 +111,12 @@ const dogImageUrls = response?.message ?? [imageError];
     </div>
     <a href="/about">Go to about page</a>
 +  </BaseLayout>
+-  </body>
 - </html>
 
 <script>
-  import { setupCatFactButton } from "./cat";
-  setupCatFactButton();
+  import { setupCatImageButton } from "../scripts/cat";
+  setupCatImageButton();
 </script>
 ```
 
@@ -128,6 +132,7 @@ const dogImageUrls = response?.message ?? [imageError];
 -  <head>
 -    <meta charset="utf-8" />
 -    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+-    <link rel="icon" href="/favicon.ico" />
 -    <meta name="viewport" content="width=device-width" />
 -    <meta name="generator" content={Astro.generator} />
 -    <title>Astro</title>
@@ -159,6 +164,7 @@ import "../styles.css";
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
 -    <title>Astro</title>
@@ -171,7 +177,7 @@ import "../styles.css";
 ```diff
 - <BaseLayout>
 + <BaseLayout title="Home">
-    <h1>Dog Facts</h1>
+    <h1>{title}</h1>
 ```
 
 `./src/pages/about.astro`
@@ -188,7 +194,7 @@ pnpm dev
 
 ---
 
-## 6. Web fonts in the layout — classic vs Astro 6
+## 6. Web fonts in the layout — classic vs Astro Fonts API
 
 ### Classic: `<link>` to Google Fonts
 
@@ -209,7 +215,7 @@ pnpm dev
 body { font-family: "Roboto", sans-serif; }
 ```
 
-### Modern: Astro 6 Fonts API
+### Modern: Astro Fonts API
 
 **1. Declare the font in `astro.config.mjs`:**
 
@@ -227,32 +233,36 @@ export default defineConfig({
 });
 ```
 
-**2. Use `<Font>` and the CSS variable:**
+**2. Add `<Font>` to the layout `<head>` and use the CSS variable in the global styles:**
 
 `./src/layouts/BaseLayout.astro`
 
 ```astro
 ---
 import { Font } from "astro:assets";
+import "../styles.css";
 ---
 
 <html lang="en">
   <head>
     <Font cssVariable="--font-roboto" preload />
+    <!-- (...) -->
   </head>
-  <body>
-    <slot />
-  </body>
-</html>
-
-<style>
-  body { font-family: var(--font-roboto); }
-</style>
 ```
+
+`./src/styles.css`
+
+```diff
+body {
+-  font-family: Arial, Helvetica, sans-serif;
++  font-family: var(--font-roboto);
+```
+
+> Use the variable, not `"Roboto"`: Astro serves the font under a hashed family name (`Roboto-…`) and the variable already includes the fallback fonts. With `font-family: "Roboto"` the browser would never use the downloaded font.
 
 ### Why the Fonts API is better
 
-|                          | Classic `<link>`               | Astro 6 Fonts API                |
+|                          | Classic `<link>`               | Astro Fonts API                  |
 | ------------------------ | ------------------------------ | -------------------------------- |
 | Font served from         | Google CDN (external)          | Your own domain                  |
 | Privacy                  | Google sees user IP            | No external requests             |

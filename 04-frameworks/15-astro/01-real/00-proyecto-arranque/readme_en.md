@@ -1,6 +1,6 @@
 # Real Project — Starter
 
-> Node.js 24.15 LTS + pnpm required. See [SETUP-PNPM.md](../../SETUP-PNPM.md).
+> Node.js 24.15 LTS + pnpm required (Astro 7 needs Node >= 22.23.4). See [SETUP-PNPM.md](../../SETUP-PNPM.md).
 
 A personal dev blog with a posts list, a post detail page, and an "About" page with work experience.
 
@@ -26,9 +26,10 @@ Already preconfigured in `pnpm-workspace.yaml`:
 
 ```yaml
 allowBuilds:
-  esbuild: true
   sharp: true
 ```
+
+`sharp` (image processing) needs to compile its native binaries. Since Astro 7 uses Vite 8, `esbuild` is no longer installed.
 
 If you see `[ERR_PNPM_IGNORED_BUILDS]` elsewhere:
 
@@ -38,7 +39,7 @@ pnpm approve-builds --all
 
 ## 4. Project structure
 
-- **Assets** — images, fonts, static resources.
+- **Assets** — SVG icons and shapes.
 - **Styles** — global styles + Tailwind config.
 - **Components** — reusable building blocks.
 - **Layouts** — page wrappers (with named slots in this project).
@@ -56,14 +57,16 @@ export default defineConfig({
 });
 ```
 
-`tsconfig.json` defines a `#/` path alias for clean imports.
+Imports use the `#` prefix (e.g. `#components/hero.astro`) instead of long relative paths. It is defined in the `imports` field of `package.json` (Node subpath imports) and in `paths` in `tsconfig.json`.
 
 ---
 
-## What's new in Astro 6
+## What's new in Astro 7
 
-- **Node.js 22.12+ required** (24.15 LTS recommended).
-- **Vite 7 integrated**: faster dev server and hot-reload.
+- **Node.js 22.23.4+ required** (24.15 LTS recommended).
+- **Vite 8 integrated**: faster dev server and hot-reload.
+- **Stricter Rust compiler**: now the only `.astro` compiler — unclosed non-void tags are errors and invalid HTML nesting (e.g. `<div>` inside `<p>`) is no longer auto-fixed.
+- **`src/fetch.ts` is a reserved file** (advanced routing): don't use that name for your own code.
 
 ---
 
@@ -72,4 +75,4 @@ export default defineConfig({
 - [Astro: Project structure](https://docs.astro.build/en/basics/project-structure/)
 - [Astro + Tailwind CSS](https://docs.astro.build/en/guides/styling/#tailwind)
 - [Pods pattern (Lemoncode)](https://lemoncode.net/lemoncode-blog/2018/3/16/folder-pattern-in-react)
-- [pnpm: blocked install scripts](https://pnpm.io/settings#onlybuiltdependencies)
+- [pnpm: blocked install scripts (`allowBuilds`)](https://pnpm.io/settings)

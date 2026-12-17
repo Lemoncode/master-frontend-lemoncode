@@ -11,20 +11,18 @@ const dogImageUrls = response?.message ?? [imageError];
 
 <BaseLayout title="Home">
   <h1>{title}</h1>
-  <div>
-    <DogPics urls={dogImageUrls} />
-  </div>
+  <DogPics urls={dogImageUrls} />
   <div>
     <button id="cat-image-button">Get Cat Image</button>
   </div>
   <div>
     <img id="cat-image" style="max-width: 400px; height: auto;" />
   </div>
-  <a href="/about">Go to about page</a>
+  <a href="/about">Go to about page</a>{" "}
   <a href="/blog">Go to blog page</a>
 </BaseLayout>
 
 <script>
-  import { setupCatFactButton } from "./cat";
-  setupCatFactButton();
+  import { setupCatImageButton } from "../scripts/cat";
+  setupCatImageButton();
 </script>

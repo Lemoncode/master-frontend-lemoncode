@@ -8,13 +8,15 @@ import { z } from 'astro/zod';
 const resend = new Resend(RESEND_API_KEY);
 
 export const server = {
-  addLike: defineAction<LikesResponse>({
-    async handler(slug: string) {
+  addLike: defineAction({
+    input: z.string(),
+    async handler(slug): Promise<LikesResponse> {
       return { likes: await addLike(slug) };
     },
   }),
-  getLikes: defineAction<LikesResponse>({
-    async handler(slug: string) {
+  getLikes: defineAction({
+    input: z.string(),
+    async handler(slug): Promise<LikesResponse> {
       return { likes: await getLikes(slug) };
     },
   }),
@@ -23,19 +25,18 @@ export const server = {
     input: z.object({
       email: z.email('Invalid email'),
     }),
-    handler: async input => {
-      try {
-        const { email } = input;
-        await resend.emails.send({
-          from: FROM_EMAIL,
-          to: TO_EMAIL,
-          subject: 'Hello World',
-          html: `<p>Congrats on sending your <strong>${email}</strong>!</p>`,
-        });
-        return { success: true, message: 'E-mail sent successfully ✅' };
-      } catch (error) {
+    handler: async ({ email }) => {
+      // Resend does not throw on API errors: it returns { data, error }
+      const { error } = await resend.emails.send({
+        from: FROM_EMAIL,
+        to: TO_EMAIL,
+        subject: 'New newsletter subscription',
+        html: `<p>New subscriber: <strong>${email}</strong></p>`,
+      });
+      if (error) {
         return { success: false, message: 'There was an error sending the e-mail ❌' };
       }
+      return { success: true, message: 'E-mail sent successfully ✅' };
     },
   }),
 };

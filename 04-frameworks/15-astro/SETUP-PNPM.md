@@ -12,7 +12,7 @@ Node.js es el entorno que permite ejecutar JavaScript fuera del navegador. Astro
 
 LTS significa _Long Term Support_: es la versión más estable y con soporte más largo. Es la que recomendamos para el curso.
 
-> Astro 6 requiere como mínimo Node.js 22.12.0. Si ya tienes una versión igual o superior, también funciona.
+> Astro 7 requiere como mínimo Node.js 22.23.4. Si ya tienes una versión igual o superior, también funciona.
 
 ---
 
@@ -161,7 +161,7 @@ Abre el navegador en `http://localhost:4321` y verás el proyecto en marcha.
 → Ejecuta `nvm use 24.15` en la terminal actual, o añade `nvm alias default 24.15` para que sea permanente.
 
 **"ERR_PNPM_UNSUPPORTED_ENGINE" al instalar dependencias**
-→ El proyecto requiere Node.js ≥22.12.0. Actualiza tu versión de Node.js siguiendo los pasos de esta guía.
+→ El proyecto requiere Node.js ≥22.23.4. Actualiza tu versión de Node.js siguiendo los pasos de esta guía.
 
 **Aviso `approve-builds` durante `pnpm install`**
 → pnpm v9+ pregunta antes de ejecutar scripts de instalación de paquetes como `sharp`. Escribe `y` y pulsa Enter. Si el prompt ya desapareció o la instalación quedó incompleta, ejecuta `pnpm approve-builds`.

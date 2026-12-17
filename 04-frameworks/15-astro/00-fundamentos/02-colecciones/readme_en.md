@@ -2,18 +2,20 @@
 
 > Node.js 24.15 LTS + pnpm required. See [SETUP-PNPM.md](../../SETUP-PNPM.md).
 
+Start from the previous demo **01-fences**.
+
 ## 1. Fetch a list (5 dog images instead of 1)
 
 `./src/pages/index.astro`
 
 ```diff
 ---
-const title = "Hello world !";
+const title = "Hello world!!";
 const imageError =
   "https://www.publicdomainpictures.net/pictures/190000/nahled/sad-dog-1468499671wYW.jpg";
 - const res = await fetch("https://dog.ceo/api/breeds/image/random");
 + const res = await fetch("https://dog.ceo/api/breeds/image/random/5");
-  const response = await res.json();
+const response = await res.json();
 - const dogImageUrl = response?.message ?? imageError;
 + const dogImageUrls = response?.message ?? [imageError];
 ---
@@ -30,7 +32,7 @@ const imageError =
 -      style="max-width: 400px; height: auto;"
 -    />
 +    <div>
-+      {dogImageUrls.map((dogImageUrl : string) => (
++      {dogImageUrls.map((dogImageUrl: string) => (
 +        <img
 +          src={dogImageUrl}
 +          alt="Random Dog"
@@ -46,6 +48,8 @@ const imageError =
     </div>
   </body>
 ```
+
+> Unlike React, Astro does not need a `key` on the elements of a `map`: the list is rendered to HTML once and never re-rendered on the client.
 
 ```bash
 pnpm dev
